@@ -1,4 +1,3 @@
-#面试-存储内核-复习 什么是 O_SYNC、O_DSYNC、fsync、fdatasync 的差异。
 ## O_SYNC / O_DSYNC 
 打开文件时带 O_SYNC，之后每一次 write() 返回时，数据和所有元数据都已经到达持久介质。你不需要再调 fsync。代价是每次 write 都等一次完整的落盘，吞吐会掉得比较厉害。
 

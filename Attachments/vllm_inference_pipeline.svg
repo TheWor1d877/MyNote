@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+  <title id="title">vLLM 在线推理链路</title>
+  <desc id="desc">从 Client / Agent 到 API Gateway、vLLM Engine，再经过 Prefill 和 Decode 阶段，使用 GPU、HBM 和 KV Cache，最后通过流式响应返回客户端。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset="1" stop-color="#eef4fb"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset="1" stop-color="#dceaff"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf9f0"/><stop offset="1" stop-color="#d8f3e3"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e5"/><stop offset="1" stop-color="#ffebc7"/></linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3edff"/><stop offset="1" stop-color="#e7ddff"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#27415f" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3478c8"/></marker>
+    <style>
+      .font{font-family:Inter,"Noto Sans SC","Microsoft YaHei",Arial,sans-serif}
+      .title{font-size:34px;font-weight:750;fill:#14263d}
+      .subtitle{font-size:16px;fill:#64748b}
+      .head{font-size:23px;font-weight:700;fill:#18324f}
+      .body{font-size:17px;fill:#40566f}
+      .small{font-size:14px;fill:#64748b}
+      .tag{font-size:14px;font-weight:700}
+      .card{stroke-width:1.5;filter:url(#shadow)}
+      .line{fill:none;stroke:#64748b;stroke-width:3;stroke-linecap:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="1080" rx="0" fill="url(#bg)"/>
+  <g class="font">
+    <text x="600" y="62" text-anchor="middle" class="title">vLLM 在线推理链路</text>
+    <text x="600" y="94" text-anchor="middle" class="subtitle">从请求接入、模型执行到 Token 流式返回</text>
+
+    <!-- client -->
+    <rect x="250" y="125" width="700" height="100" rx="18" fill="url(#blue)" stroke="#8bb8ed" class="card"/>
+    <circle cx="300" cy="175" r="23" fill="#3478c8" opacity=".14"/>
+    <path d="M288 168h24M288 176h18M288 184h13" stroke="#3478c8" stroke-width="3" stroke-linecap="round"/>
+    <text x="345" y="166" class="head">Client / Agent</text>
+    <text x="345" y="196" class="body">发送 Prompt，等待流式响应</text>
+
+    <path d="M600 228 V263" class="line"/>
+
+    <!-- gateway -->
+    <rect x="250" y="275" width="700" height="105" rx="18" fill="url(#blue)" stroke="#8bb8ed" class="card"/>
+    <circle cx="300" cy="327" r="23" fill="#3478c8" opacity=".14"/>
+    <path d="M288 315h24v24h-24z M288 323h24 M296 315v24 M304 315v24" fill="none" stroke="#3478c8" stroke-width="2.2"/>
+    <text x="345" y="319" class="head">API Gateway</text>
+    <text x="345" y="350" class="body">鉴权 · 限流 · 连接管理 · 请求转发</text>
+
+    <path d="M600 383 V418" class="line"/>
+
+    <!-- engine -->
+    <rect x="190" y="430" width="820" height="125" rx="18" fill="#edf3fa" stroke="#9eb2c8" class="card"/>
+    <text x="600" y="472" text-anchor="middle" class="head">vLLM Engine</text>
+    <text x="600" y="503" text-anchor="middle" class="body">请求接收 · 排队 · 调度 · Continuous Batching</text>
+    <rect x="420" y="520" width="360" height="25" rx="12" fill="#dbe6f2"/>
+    <text x="600" y="538" text-anchor="middle" class="small">动态调度请求，组织 Prefill / Decode 执行</text>
+
+    <path d="M600 558 V590" class="line"/>
+
+    <!-- stages -->
+    <rect x="125" y="605" width="445" height="150" rx="18" fill="url(#green)" stroke="#85cda0" class="card"/>
+    <rect x="630" y="605" width="445" height="150" rx="18" fill="url(#amber)" stroke="#e8bd70" class="card"/>
+    <text x="347" y="651" text-anchor="middle" class="head">Prefill</text>
+    <text x="347" y="684" text-anchor="middle" class="body">处理输入 Token</text>
+    <rect x="250" y="707" width="194" height="29" rx="14" fill="#c9ecd6"/>
+    <text x="347" y="727" text-anchor="middle" class="tag" fill="#237344">计算密集倾向</text>
+    <text x="852" y="651" text-anchor="middle" class="head">Decode</text>
+    <text x="852" y="684" text-anchor="middle" class="body">逐个生成输出 Token</text>
+    <rect x="755" y="707" width="194" height="29" rx="14" fill="#ffe2ad"/>
+    <text x="852" y="727" text-anchor="middle" class="tag" fill="#9a5b08">带宽敏感倾向</text>
+    <path d="M570 680 H620" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 6"/>
+
+    <!-- arrows down to GPU -->
+    <path d="M347 758 V792 H600 V812" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M852 758 V792 H600" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- gpu -->
+    <rect x="190" y="825" width="820" height="115" rx="18" fill="url(#purple)" stroke="#b39be8" class="card"/>
+    <g transform="translate(260 855)" fill="none" stroke="#7956c5" stroke-width="2.5">
+      <rect x="0" y="0" width="48" height="48" rx="7"/><rect x="11" y="11" width="26" height="26" rx="3"/>
+      <path d="M8 -7v7M20 -7v7M32 -7v7M44 -7v7M8 48v7M20 48v7M32 48v7M44 48v7M-7 8h7M-7 20h7M-7 32h7M-7 44h7M48 8h7M48 20h7M48 32h7M48 44h7"/>
+    </g>
+    <text x="600" y="871" text-anchor="middle" class="head">GPU / HBM / KV Cache</text>
+    <text x="600" y="905" text-anchor="middle" class="body">模型计算 · 权重读取 · KV 读写 · 缓存管理</text>
+
+    <!-- return path -->
+    <path d="M1025 882 H1110 V175 H970" fill="none" stroke="#3478c8" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+    <rect x="1017" y="475" width="155" height="56" rx="12" fill="#eaf3ff" stroke="#8bb8ed"/>
+    <text x="1094" y="498" text-anchor="middle" class="tag" fill="#2866ad">Streaming</text>
+    <text x="1094" y="518" text-anchor="middle" class="small">Token 流式返回</text>
+
+    <text x="600" y="1000" text-anchor="middle" class="subtitle">注：Prefill / Decode 的计算与带宽特征是典型倾向，实际瓶颈取决于模型、批量、上下文长度和硬件。</text>
+    <text x="600" y="1030" text-anchor="middle" class="small">性能分析应同时观察 TTFT、TPOT、吞吐量、排队时间与 GPU / KV Cache 资源。</text>
+  </g>
+</svg>
