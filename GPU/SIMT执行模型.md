@@ -2,16 +2,32 @@ GPU有两套独立的层级
 硬件层级：GPU → GPC → TPC → SM → Partition
 执行层级：Grid → Block → Warp → Thread
 
-```text
-执行层级                    硬件层级
-────────                    ────────
-Grid ──────────────────→  整个 GPU（Block 分发到各 SM）
-  │
-  Block ───────────────→  一个 SM（Block 不跨 SM）
-    │
-    Warp ──────────────→  SM 内的一个 Partition（由该分区的 Scheduler 管理）
-      │
-      Thread ──────────→  执行单元上的一个 lane
+```mermaid
+flowchart LR
+    G["Grid"] --> B["Block"] --> W["Warp"] --> T["Thread"]
+
+    G ==> H1["整个 GPU<br/>（Block 分发到各 SM）"]
+    B ==> H2["一个 SM<br/>（Block 不跨 SM）"]
+    W ==> H3["SM 内的一个 Partition<br/>（由该分区的 Scheduler 管理）"]
+    T ==> H4["执行单元上的一个 lane"]
+
+    subgraph EXEC["执行层级"]
+        direction LR
+        G
+        B
+        W
+        T
+    end
+
+    subgraph HW["硬件层级"]
+        direction LR
+        H1
+        H2
+        H3
+        H4
+    end
+
+    EXEC ~~~ HW
 ```
 
 ## 一次kernel启动

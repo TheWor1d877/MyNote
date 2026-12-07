@@ -69,46 +69,55 @@ flowchart TB
 
         subgraph P0["Partition0"]
             direction TB
-            P0A["Scheduler"]
-            P0B["Dispatch"]
-            P0C["执行单元"]
+            P0A["Warp Scheduler"]
+            P0B["Dispatch Unit"]
+            P0C["L0 指令缓存"]
+            P0D["16K 寄存器文件分区<br/>64 KB"]
             P0A --> P0B --> P0C
+            P0B --> P0D
         end
 
         subgraph P1["Partition1"]
             direction TB
-            P1A["Scheduler"]
-            P1B["Dispatch"]
-            P1C["执行单元"]
+            P1A["Warp Scheduler"]
+            P1B["Dispatch Unit"]
+            P1C["L0 指令缓存"]
+            P1D["16K 寄存器文件分区<br/>64 KB"]
             P1A --> P1B --> P1C
+            P1B --> P1D
         end
 
         subgraph P2["Partition2"]
             direction TB
-            P2A["Scheduler"]
-            P2B["Dispatch"]
-            P2C["执行单元"]
+            P2A["Warp Scheduler"]
+            P2B["Dispatch Unit"]
+            P2C["L0 指令缓存"]
+            P2D["16K 寄存器文件分区<br/>64 KB"]
             P2A --> P2B --> P2C
+            P2B --> P2D
         end
 
         subgraph P3["Partition3"]
             direction TB
-            P3A["Scheduler"]
-            P3B["Dispatch"]
-            P3C["执行单元"]
+            P3A["Warp Scheduler"]
+            P3B["Dispatch Unit"]
+            P3C["L0 指令缓存"]
+            P3D["16K 寄存器文件分区<br/>64 KB"]
             P3A --> P3B --> P3C
+            P3B --> P3D
         end
 
-        RF["寄存器文件 256 KB<br/>4个16K分区，每分区64 KB"]
-        SH["Shared Memory / L1 共享物理池 192 KB"]
-        LIM["驻留上限：64 warp / SM，32 block / SM"]
+        RF["SM 级寄存器文件总容量<br/>256 KB<br/>4 × 16K 个 32 位寄存器分区"]
+        SH["Shared Memory / L1 共享物理池<br/>192 KB<br/>可配置划分给 Shared Memory 与 L1"]
+        LIM["驻留上限<br/>64 warp / SM<br/>32 block / SM"]
 
-        P0 --> RF
-        P1 --> RF
-        P2 --> RF
-        P3 --> RF
+        P0D --> RF
+        P1D --> RF
+        P2D --> RF
+        P3D --> RF
         RF --> SH
         SH --> LIM
+        
     end
 ```
 #### SM分区
@@ -127,7 +136,6 @@ flowchart TB
 Shared Memory与L1：A100的SM内部，Shared Memory和L1缓存共享一块192 KB的物理存储，可以通过配置划分给两者的容量。Shared Memory是程序员可控制的片上存储，L1是自动缓存，两者在物理上是同一块存储的不同用途。
 
 驻留容量：A100和H100的每个SM最多同时驻留64个warp和32个block。64个warp就是SM调度器能同时管理的warp上限。
-
 ## SM分区内执行单元
 ```mermaid
 flowchart LR
@@ -140,9 +148,10 @@ flowchart LR
     P --> TC["1 × Tensor Core<br/>（第三代）"]
 ```
 FP32/INT32/FP64 Core执行算术指令，LD/ST单元是访存指令的执行端口，Tensor Core执行矩阵指令
-LD/ST单元定位在SM内部，不在L2或显存控制器里。
-warp的load/store指令由LD/ST单元发出，经片上互连到L1、L2、显存。
+warp的load/store指令由SM内部的LD/ST单元发出，经片上互连到L1、L2、显存。
 
+
+## SM访存
 ```mermaid
 flowchart TB
     A["SM 发出访存请求"]
@@ -153,3 +162,4 @@ flowchart TB
 
     A --> B --> C --> D --> E
 ```
+
