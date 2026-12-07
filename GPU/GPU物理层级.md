@@ -150,16 +150,28 @@ flowchart LR
 FP32/INT32/FP64 Core执行算术指令，LD/ST单元是访存指令的执行端口，Tensor Core执行矩阵指令
 warp的load/store指令由SM内部的LD/ST单元发出，经片上互连到L1、L2、显存。
 
-
-## SM访存
-```mermaid
-flowchart TB
-    A["SM 发出访存请求"]
-    B["L1<br/>SM内，与Shared共享物理池"]
-    C["L2<br/>全GPU共享，A100 40 MB，80 slice"]
-    D["显存控制器<br/>A100 10个"]
-    E["HBM<br/>A100 5堆栈，带宽约1555 GB/s"]
-
-    A --> B --> C --> D --> E
+## CUDA Core 与 Tensor Core
+CUDA Core 是 NVIDIA 对其 GPU 中通用算术执行资源的称呼。它主要承担普通线程指令中的算术运算，例如：
+- FP32 浮点加法、乘法、FMA。
+- INT32 整数运算。
+- 其他由相应执行管线支持的操作。
+```c
+float a = 1.0f;
+float b = 2.0f;
+float c = a * b + 3.0f;
 ```
+编译器可以将其中的运算映射为普通浮点运算指令，由 SM 内的相应执行管线处理
+
+不再把每一个乘法和加法都作为独立的普通线程算术操作，而是提供专用的矩阵乘累加计算能力。
+CUDA Core 主要执行通用标量/向量算术指令，而 Tensor Core 提供专用矩阵乘累加执行能力。
+
+## Register Fragment
+普通 CUDA 线程：
+```c++
+float x = a + b;
+```
+变量 `x` 通常对应线程自己的寄存器状态。
+
+Tensor Core 的矩阵操作数在逻辑上是矩阵，但实际执行时，数据需要分布在多个线程的寄存器中。这种由多个线程共同持有的矩阵操作数表示，通常称为 Fragment。
+一个 Fragment 并不是某个线程中的连续数组，而是分散在多个 Lane 的寄存器中。每个 Lane 可以持有多个矩阵元素。具体元素如何分配，取决于 MMA 指令的 Shape、数据类型和架构实现
 

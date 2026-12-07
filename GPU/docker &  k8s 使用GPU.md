@@ -48,8 +48,6 @@ NVIDIA Container Toolkit解决这个翻译的问题
 - 镜像体积从几个 GB（含驱动）降到几百 MB（只含 CUDA 运行时）
 
 ## Device Plugin
-#面试-云原生-复习  什么是 Device Plugin？GPU 厂商如何通过它把 GPU 资源暴露给 Kubernetes
-
 K8s原生只认识CPU和内存。GPU是"异构设备"，K8s调度器不知道节点上有几块GPU、型号是什么、拓扑关系如何。Device Plugin就是将GPU暴露成可调度资源的机制
 
 #### 核心工作流程
