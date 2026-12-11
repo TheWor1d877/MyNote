@@ -62,6 +62,7 @@ GPC和TPC本身不执行指令，它们的作用是物理分组和片上互连�
 芯片的伸缩规模本质上就是屏蔽几个TPC
 
 ## SM
+**CUDA Kernel 最终需要被分配到 SM 上执行，而 SM 的资源限制直接影响 Kernel 的并发能力。**
 ```mermaid
 flowchart TB
     subgraph SM["SM"]
@@ -122,11 +123,11 @@ flowchart TB
 ```
 #### SM分区
 一个SM内部被划分成四个个物理分区，每个分区有自己的：
-- Warp Scheduler
-- Dispatch Unit
+- Warp Scheduler（选择可发射的 Warp 指令）
+- Dispatch Unit（）
 - L0指令缓存
 - 16K寄存器文件分区(四个分区合起来就是64K个32位寄存器，共256KB)
-
+- 具体的执行单元
 四个分区共享SM级别的L1缓存与Shared Memory，但是调度是按照分区独立进行的
 某一个warp只能属于某一个分区，warp并行度也不是整体数字，每个分区都是并行的
 

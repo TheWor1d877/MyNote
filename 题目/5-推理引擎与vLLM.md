@@ -1,7 +1,5 @@
 ## 模块一：LLM 推理执行流程与性能指标
-- [ ] 
 **1.1 推理生命周期**
-
 - [ ] Prefill 与 Decode 的执行差异
 - [ ] Prompt Processing 与 Token Generation
 - [ ] Autoregressive Decoding
@@ -9,10 +7,7 @@
 - [ ] 首 Token 延迟与后续 Token 生成延迟
 - [ ] Continuous Batching 下请求生命周期
 - [ ] 请求进入、排队、执行、抢占与完成
-- [ ] 
-
 **1.2 推理性能指标**
-
 - [ ] TTFT（Time To First Token）
 - [ ] TPOT（Time Per Output Token）
 - [ ] ITL（Inter-Token Latency）
@@ -22,10 +17,7 @@
 - [ ] Goodput 与 SLO 达成率
 - [ ] P50 / P90 / P99 延迟
 - [ ] 吞吐量与延迟之间的权衡
-- [ ] 
-
 **1.3 推理瓶颈分析**
-
 - [ ] Prefill Compute-Bound 特征
 - [ ] Decode Memory-Bound 特征
 - [ ] KV Cache 读取瓶颈
@@ -35,18 +27,13 @@
 - [ ] 推理引擎端到端性能分析
 
 ## 模块二：KV Cache 管理与优化
-
-- [ ] 
-
 **2.1 KV Cache 工作机制**
-
 - [ ] Attention 中 K/V 的计算与缓存
 - [ ] KV Cache 的显存占用计算
 - [ ] Batch Size、Sequence Length、Layer 数对显存的影响
 - [ ] MHA、MQA、GQA 的 KV Cache 差异
 - [ ] 长上下文下 KV Cache 增长问题
 - [ ] KV Cache 生命周期与请求隔离
-- [ ] 
 
 **2.2 PagedAttention**
 
@@ -58,7 +45,6 @@
 - [ ] 内部碎片与外部碎片
 - [ ] PagedAttention 的访存开销与收益
 - [ ] 不同请求共享 KV Block 的实现条件
-- [ ] 
 
 **2.3 KV Cache 内存管理**
 
@@ -155,8 +141,6 @@
 - [ ] 推测解码与 Batch Scheduling 的协同
 
 ## 模块四：推理算子与 Attention 优化
-
-- [ ] 
 
 **4.1 Attention 推理优化**
 
