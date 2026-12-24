@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      text{font-family:'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;fill:#12233F}
+      .mu{fill:#64748B}.wh{fill:#FFFFFF}.b{font-weight:700}.sb{font-weight:600}.c{text-anchor:middle}.e{text-anchor:end}
+    </style>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A61E6"/><stop offset="1" stop-color="#1C45B6"/>
+    </linearGradient>
+    <linearGradient id="gBlueBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1D4FD7"/>
+    </linearGradient>
+    <linearGradient id="gLane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F9FC"/><stop offset="1" stop-color="#F3F6FA"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F213F" flood-opacity=".09"/>
+    </filter>
+    <filter id="shB" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#12306E" flood-opacity=".20"/>
+    </filter>
+    <marker id="flow" viewBox="0 0 14 14" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 Z" fill="#0B3B5E"/>
+    </marker>
+    <marker id="mini" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+    </marker>
+    <marker id="aE" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4B647F"/>
+    </marker>
+    <marker id="aS" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto">
+      <path d="M10,0 L0,5 L10,10 Z" fill="#4B647F"/>
+    </marker>
+    <marker id="cE" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="cS" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="1" refY="4" orient="auto">
+      <path d="M8,0 L0,4 L8,8 Z" fill="#2563EB"/>
+    </marker>
+    <g id="pod">
+      <rect x="-26" y="8" width="52" height="32" rx="8" fill="currentColor"/>
+      <rect x="-30" y="0" width="60" height="12" rx="6" fill="currentColor" fill-opacity=".78"/>
+      <circle cx="-20" cy="6" r="1.6" fill="#fff"/><circle cx="-14" cy="6" r="1.6" fill="#fff"/><circle cx="-8" cy="6" r="1.6" fill="#fff"/>
+      <path d="M-4,16 L7,24 L-4,32 Z" fill="#fff"/>
+      <circle cx="25" cy="37" r="4.6" fill="#22C55E" stroke="#fff" stroke-width="1.8"/>
+    </g>
+  </defs>
+
+  <!-- 画布与页眉 -->
+  <rect width="1400" height="900" fill="#FFFFFF"/>
+  <text x="24" y="35" font-size="26" class="b">Fluid 云原生数据编排架构</text>
+  <text x="24" y="58" font-size="12.4" class="mu">从声明到就近读取：控制面编排、挂载、缓存感知调度与回源路径</text>
+  <text x="1376" y="34" font-size="11.2" class="e mu"><tspan class="b" fill="#334155">读图</tspan>　同色虚线 = Runtime 模板与运行实例对应　·　编号粗箭头 = 主干流程 ①→⑤</text>
+  <text x="1376" y="55" font-size="10.4" class="e mu">CRD = Kubernetes 自定义资源定义（Custom Resource Definition）　·　缓存引擎只与底层「存储源」交换数据，业务 Pod 优先读取本地缓存</text>
+
+  <!-- 四条泳道底色与左侧竖排标签 -->
+  <g>
+    <rect x="24" y="72" width="1352" height="160" rx="14" fill="url(#gLane)" stroke="#E1E8F1"/>
+    <rect x="24" y="244" width="1352" height="184" rx="14" fill="url(#gLane)" stroke="#E1E8F1"/>
+    <rect x="24" y="440" width="1352" height="206" rx="14" fill="url(#gLane)" stroke="#E1E8F1"/>
+    <rect x="24" y="658" width="1352" height="222" rx="14" fill="url(#gLane)" stroke="#E1E8F1"/>
+    <path d="M108 72 H38 Q24 72 24 86 V218 Q24 232 38 232 H108 Z" fill="#E8EDF5"/>
+    <path d="M108 244 H38 Q24 244 24 258 V414 Q24 428 38 428 H108 Z" fill="#E3EBF8"/>
+    <path d="M108 440 H38 Q24 440 24 454 V632 Q24 646 38 646 H108 Z" fill="#E8EDF5"/>
+    <path d="M108 658 H38 Q24 658 24 672 V866 Q24 880 38 880 H108 Z" fill="#E8EDF5"/>
+    <line x1="108" y1="72" x2="108" y2="232" stroke="#D7E0EC"/><line x1="108" y1="244" x2="108" y2="428" stroke="#D2DEEE"/>
+    <line x1="108" y1="440" x2="108" y2="646" stroke="#D7E0EC"/><line x1="108" y1="658" x2="108" y2="880" stroke="#D7E0EC"/>
+
+    <text x="62" y="118" font-size="18" class="b c">用</text><text x="62" y="140" font-size="18" class="b c">户</text><text x="62" y="162" font-size="18" class="b c">声</text><text x="62" y="184" font-size="18" class="b c">明</text><text x="62" y="206" font-size="18" class="b c">层</text>
+    <text x="94" y="152" font-size="8.8" letter-spacing="1.1" class="mu c" transform="rotate(90 94 152)">USER DECLARATIVE</text>
+
+    <text x="62" y="306" font-size="16.5" class="b c">Fluid</text><text x="62" y="334" font-size="18" class="b c">控</text><text x="62" y="356" font-size="18" class="b c">制</text><text x="62" y="378" font-size="18" class="b c">面</text>
+    <text x="94" y="336" font-size="8.8" letter-spacing="1.1" class="mu c" transform="rotate(90 94 336)">FLUID CONTROL PLANE</text>
+
+    <text x="62" y="480" font-size="18" class="b c">缓</text><text x="62" y="502" font-size="18" class="b c">存</text><text x="62" y="524" font-size="18" class="b c">引</text><text x="62" y="546" font-size="18" class="b c">擎</text><text x="62" y="568" font-size="18" class="b c">与</text><text x="62" y="590" font-size="18" class="b c">挂</text><text x="62" y="612" font-size="18" class="b c">载</text><text x="62" y="634" font-size="18" class="b c">层</text>
+    <text x="94" y="543" font-size="8.8" letter-spacing="1.1" class="mu c" transform="rotate(90 94 543)">CACHE ENGINE &amp; MOUNT</text>
+
+    <text x="62" y="695" font-size="16.5" class="b c">K8s</text><text x="62" y="723" font-size="18" class="b c">底</text><text x="62" y="745" font-size="18" class="b c">座</text><text x="62" y="767" font-size="18" class="b c">与</text><text x="62" y="789" font-size="18" class="b c">底</text><text x="62" y="811" font-size="18" class="b c">层</text><text x="62" y="833" font-size="18" class="b c">存</text><text x="62" y="855" font-size="18" class="b c">储</text>
+    <text x="94" y="769" font-size="8.8" letter-spacing="1.1" class="mu c" transform="rotate(90 94 769)">K8S &amp; STORAGE</text>
+  </g>
+
+  <!-- Runtime 模板到运行实例的同色虚线（穿过控制面下方） -->
+  <g fill="none" stroke-width="1.8" stroke-dasharray="5 5" opacity=".92">
+    <line x1="482" y1="197" x2="482" y2="486" stroke="#2563EB"/>
+    <line x1="580" y1="197" x2="580" y2="486" stroke="#E0691A"/>
+    <line x1="678" y1="197" x2="678" y2="486" stroke="#168F62"/>
+    <line x1="776" y1="197" x2="776" y2="486" stroke="#C28D0C"/>
+    <line x1="874" y1="197" x2="874" y2="486" stroke="#64748B"/>
+  </g>
+
+  <!-- 第一层：用户声明层 -->
+  <g>
+    <!-- 用户 -->
+    <rect x="136" y="116" width="52" height="80" rx="12" fill="#FFFFFF" stroke="#D3DDEA" filter="url(#sh)"/>
+    <circle cx="162" cy="140" r="14" fill="#EAF2FF" stroke="#B9D2FF"/>
+    <circle cx="162" cy="136" r="4.4" fill="#2563EB"/>
+    <path d="M153 149 Q162 142 171 149" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="162" y="169" font-size="12" class="b c">用户</text>
+    <text x="162" y="184" font-size="9.2" class="mu c">定义资源</text>
+
+    <!-- 步骤 1 箭头 -->
+    <line x1="196" y1="156" x2="254" y2="156" stroke="#0B3B5E" stroke-width="5" stroke-linecap="round" marker-end="url(#flow)"/>
+    <circle cx="220" cy="156" r="13" fill="#0B3B5E" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="220" y="160.5" font-size="13" class="b wh c">1</text>
+    <text x="220" y="189" font-size="10.2" class="sb c" fill="#334155">声明</text>
+
+    <!-- Dataset 文档卡 -->
+    <g filter="url(#sh)">
+      <rect x="258" y="92" width="154" height="122" rx="12" fill="#FFFFFF" stroke="#C9D6E8"/>
+      <rect x="258" y="92" width="5" height="122" rx="2.5" fill="#2563EB"/>
+    </g>
+    <text x="274" y="112" font-size="10.2" fill="#64748B">数据集声明</text>
+    <text x="274" y="136" font-size="19" class="b">Dataset</text>
+    <rect x="352" y="99" width="50" height="20" rx="10" fill="#EAF2FF" stroke="#B9D2FF"/>
+    <text x="377" y="113" font-size="9.4" class="b c" fill="#1D4ED8">CRD 声明</text>
+    <line x1="274" y1="146" x2="398" y2="146" stroke="#E6ECF4"/>
+    <text x="274" y="164" font-size="10.8" fill="#475569">绑定 OSS / NAS /</text>
+    <text x="274" y="180" font-size="10.8" fill="#475569">Ceph / HDFS 存储源</text>
+    <text x="274" y="196" font-size="10.5" fill="#64748B">声明路径、格式与权限</text>
+
+    <!-- Runtime 模板分组 -->
+    <rect x="424" y="92" width="508" height="122" rx="14" fill="#FAFBFD" stroke="#B8C4D6" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <rect x="600" y="82" width="156" height="21" rx="10.5" fill="#FFFFFF" stroke="#B8C4D6"/>
+    <text x="678" y="96.5" font-size="10.7" class="b c" fill="#334155">Runtime 模板 · CRD 声明</text>
+
+    <!-- 五个 Runtime 模板卡：Alluxio -->
+    <rect x="438" y="114" width="88" height="84" rx="10" fill="#FFFFFF" stroke="#9DBEFB" filter="url(#sh)"/>
+    <path d="M448 114 H516 Q526 114 526 124 V136 H438 V124 Q438 114 448 114 Z" fill="#2563EB"/>
+    <rect x="447" y="120" width="9" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><line x1="450" y1="124" x2="453" y2="124" stroke="#fff" stroke-width="1.2"/><line x1="450" y1="127" x2="453" y2="127" stroke="#fff" stroke-width="1.2"/>
+    <text x="462" y="129.5" font-size="9" class="sb wh">模板</text>
+    <text x="482" y="166" font-size="14.5" class="b c" fill="#1D4ED8">Alluxio</text>
+    <text x="482" y="184" font-size="9.3" class="mu c">Runtime 模板</text>
+
+    <!-- Jindo -->
+    <rect x="536" y="114" width="88" height="84" rx="10" fill="#FFFFFF" stroke="#F3B183" filter="url(#sh)"/>
+    <path d="M546 114 H614 Q624 114 624 124 V136 H536 V124 Q536 114 546 114 Z" fill="#E0691A"/>
+    <rect x="545" y="120" width="9" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><line x1="548" y1="124" x2="551" y2="124" stroke="#fff" stroke-width="1.2"/><line x1="548" y1="127" x2="551" y2="127" stroke="#fff" stroke-width="1.2"/>
+    <text x="560" y="129.5" font-size="9" class="sb wh">模板</text>
+    <text x="580" y="166" font-size="14.5" class="b c" fill="#C2570F">Jindo</text>
+    <text x="580" y="184" font-size="9.3" class="mu c">Runtime 模板</text>
+
+    <!-- JuiceFS -->
+    <rect x="634" y="114" width="88" height="84" rx="10" fill="#FFFFFF" stroke="#7BCFAE" filter="url(#sh)"/>
+    <path d="M644 114 H712 Q722 114 722 124 V136 H634 V124 Q634 114 644 114 Z" fill="#168F62"/>
+    <rect x="643" y="120" width="9" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><line x1="646" y1="124" x2="649" y2="124" stroke="#fff" stroke-width="1.2"/><line x1="646" y1="127" x2="649" y2="127" stroke="#fff" stroke-width="1.2"/>
+    <text x="658" y="129.5" font-size="9" class="sb wh">模板</text>
+    <text x="678" y="166" font-size="14.5" class="b c" fill="#0F7A53">JuiceFS</text>
+    <text x="678" y="184" font-size="9.3" class="mu c">Runtime 模板</text>
+
+    <!-- EFC -->
+    <rect x="732" y="114" width="88" height="84" rx="10" fill="#FFFFFF" stroke="#E3C15B" filter="url(#sh)"/>
+    <path d="M742 114 H810 Q820 114 820 124 V136 H732 V124 Q732 114 742 114 Z" fill="#C28D0C"/>
+    <rect x="741" y="120" width="9" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><line x1="744" y1="124" x2="747" y2="124" stroke="#fff" stroke-width="1.2"/><line x1="744" y1="127" x2="747" y2="127" stroke="#fff" stroke-width="1.2"/>
+    <text x="756" y="129.5" font-size="9" class="sb wh">模板</text>
+    <text x="776" y="166" font-size="14.5" class="b c" fill="#9A6D05">EFC</text>
+    <text x="776" y="184" font-size="9.3" class="mu c">Runtime 模板</text>
+
+    <!-- Thin -->
+    <rect x="830" y="114" width="88" height="84" rx="10" fill="#FFFFFF" stroke="#A8B4C4" filter="url(#sh)"/>
+    <path d="M840 114 H908 Q918 114 918 124 V136 H830 V124 Q830 114 840 114 Z" fill="#64748B"/>
+    <rect x="839" y="120" width="9" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><line x1="842" y1="124" x2="845" y2="124" stroke="#fff" stroke-width="1.2"/><line x1="842" y1="127" x2="845" y2="127" stroke="#fff" stroke-width="1.2"/>
+    <text x="854" y="129.5" font-size="9" class="sb wh">模板</text>
+    <text x="874" y="166" font-size="14.5" class="b c" fill="#475569">Thin</text>
+    <text x="874" y="184" font-size="9.3" class="mu c">Runtime 模板</text>
+
+    <!-- Data Operation 文档卡 -->
+    <g filter="url(#sh)">
+      <rect x="948" y="92" width="416" height="122" rx="12" fill="#FFFFFF" stroke="#D3DBE8"/>
+      <rect x="948" y="92" width="5" height="122" rx="2.5" fill="#6366F1"/>
+    </g>
+    <text x="968" y="112" font-size="10.2" fill="#64748B">数据操作声明</text>
+    <text x="968" y="136" font-size="19" class="b">Data Operation</text>
+    <rect x="1296" y="99" width="50" height="20" rx="10" fill="#EEF0FF" stroke="#C7CBFF"/>
+    <text x="1321" y="113" font-size="9.4" class="b c" fill="#4338CA">CRD 声明</text>
+    <line x1="968" y1="146" x2="1344" y2="146" stroke="#E6ECF4"/>
+    <text x="968" y="164" font-size="10.8" fill="#475569">对数据集发起预热、迁移、备份等操作，驱动缓存引擎与存储源协同</text>
+    <rect x="968" y="174" width="118" height="24" rx="7" fill="#F5F7FB" stroke="#D9E1EC"/>
+    <text x="1027" y="189.5" font-size="10.2" class="sb c" fill="#475569">数据预热 Preload</text>
+    <rect x="1096" y="174" width="118" height="24" rx="7" fill="#F5F7FB" stroke="#D9E1EC"/>
+    <text x="1155" y="189.5" font-size="10.2" class="sb c" fill="#475569">数据迁移 Migrate</text>
+    <rect x="1224" y="174" width="118" height="24" rx="7" fill="#F5F7FB" stroke="#D9E1EC"/>
+    <text x="1283" y="189.5" font-size="10.2" class="sb c" fill="#475569">数据备份 Backup</text>
+  </g>
+
+  <!-- 第二层：Fluid 控制面 -->
+  <g>
+    <!-- Fluid Controller Manager -->
+    <rect x="136" y="256" width="616" height="158" rx="18" fill="url(#gBlue)" stroke="#1B44B4" filter="url(#shB)"/>
+    <rect x="152" y="270" width="28" height="28" rx="8" fill="#FFFFFF" fill-opacity=".16"/>
+    <g stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" fill="none">
+      <line x1="159" y1="278" x2="173" y2="278"/><line x1="159" y1="284" x2="173" y2="284"/><line x1="159" y1="290" x2="173" y2="290"/>
+      <circle cx="164" cy="278" r="2.2" fill="#fff" stroke="none"/><circle cx="169" cy="284" r="2.2" fill="#fff" stroke="none"/><circle cx="163" cy="290" r="2.2" fill="#fff" stroke="none"/>
+    </g>
+    <text x="190" y="284" font-size="16.6" class="b wh">Fluid Controller Manager</text>
+    <text x="190" y="301" font-size="10.4" fill="#D7E4FF">Fluid 控制器管理器 · 监听声明并协调运行时</text>
+
+    <rect x="150" y="314" width="272" height="84" rx="12" fill="#F8FBFF" stroke="#C9DBFF"/>
+    <rect x="164" y="339" width="34" height="34" rx="9" fill="#E8F1FF" stroke="#C5DAFF"/>
+    <ellipse cx="181" cy="349" rx="8" ry="3" fill="none" stroke="#2563EB" stroke-width="1.7"/>
+    <path d="M173 349 V363 A8 3 0 0 0 189 363 V349" fill="none" stroke="#2563EB" stroke-width="1.7"/>
+    <text x="210" y="350" font-size="13.6" class="b" fill="#16357A">Dataset Controller</text>
+    <text x="210" y="368" font-size="10.5" fill="#5B6B84">监听 Dataset 声明，解析数据源</text>
+
+    <rect x="466" y="314" width="272" height="84" rx="12" fill="#F8FBFF" stroke="#C9DBFF"/>
+    <rect x="480" y="339" width="34" height="34" rx="9" fill="#E8F1FF" stroke="#C5DAFF"/>
+    <path d="M497 345 L507 350 V361 L497 366 L487 361 V350 Z" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M487 350 L497 355 L507 350 M497 355 V366" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="526" y="350" font-size="13.6" class="b" fill="#16357A">Runtime Controller</text>
+    <text x="526" y="368" font-size="10.5" fill="#5B6B84">监听 Runtime 模板，协调引擎参数</text>
+
+    <rect x="430" y="323" width="28" height="18" rx="9" fill="#FFFFFF" stroke="#BFD3F8"/>
+    <text x="444" y="335.5" font-size="9.4" class="b c" fill="#1D4ED8">协作</text>
+    <line x1="426" y1="360" x2="462" y2="360" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3" marker-start="url(#cS)" marker-end="url(#cE)"/>
+
+    <!-- VolumeMount Orchestrator -->
+    <rect x="776" y="256" width="314" height="158" rx="18" fill="url(#gBlue)" stroke="#1B44B4" filter="url(#shB)"/>
+    <rect x="792" y="270" width="28" height="28" rx="8" fill="#FFFFFF" fill-opacity=".16"/>
+    <path d="M806 275 V281 M806 288 V294 M799 284 H805 M811 284 H813" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <circle cx="807" cy="284" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+    <text x="828" y="284" font-size="15.8" class="b wh">VolumeMount Orchestrator</text>
+    <text x="828" y="301" font-size="10.4" fill="#D7E4FF">卷挂载编排器 · 完成挂载编排</text>
+
+    <rect x="792" y="316" width="282" height="38" rx="9" fill="#F8FBFF" stroke="#C9DBFF"/>
+    <rect x="804" y="324" width="22" height="22" rx="6" fill="#E8F1FF" stroke="#C5DAFF"/>
+    <path d="M812 335 H818 M815 332 V338" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="836" y="341" font-size="12.2" class="b" fill="#16357A">Fluid CSI Plugin</text>
+    <text x="1062" y="340" font-size="9.1" class="e" fill="#64748B">CSI · 容器存储接口</text>
+
+    <rect x="792" y="360" width="282" height="38" rx="9" fill="#F8FBFF" stroke="#C9DBFF"/>
+    <rect x="804" y="368" width="22" height="22" rx="6" fill="#E8F1FF" stroke="#C5DAFF"/>
+    <path d="M811 379 L815 375 L820 379 L815 383 Z" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="836" y="385" font-size="12.2" class="b" fill="#16357A">Fuse Sidecar Plugin</text>
+    <text x="1062" y="384" font-size="9.1" class="e" fill="#64748B">FUSE · 用户态文件系统</text>
+
+    <!-- Scheduling Plugin -->
+    <rect x="1114" y="256" width="250" height="158" rx="18" fill="url(#gBlue)" stroke="#1B44B4" filter="url(#shB)"/>
+    <rect x="1130" y="270" width="28" height="28" rx="8" fill="#FFFFFF" fill-opacity=".16"/>
+    <path d="M1137 277 H1151 L1145 285 V291 L1143 290 V285 Z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="1166" y="284" font-size="15.6" class="b wh">Scheduling Plugin</text>
+    <text x="1166" y="301" font-size="10.4" fill="#D7E4FF">调度插件 · 缓存感知</text>
+
+    <rect x="1130" y="314" width="220" height="84" rx="12" fill="#F8FBFF" stroke="#C9DBFF"/>
+    <text x="1146" y="340" font-size="13.2" class="b" fill="#16357A">Cache-aware Strategy</text>
+    <text x="1146" y="359" font-size="10.6" fill="#475569">缓存感知策略：按数据本地性打分</text>
+    <text x="1146" y="376" font-size="10.4" fill="#5B6B84">向 Kube-scheduler 提供调度依据</text>
+
+    <!-- 控制面组件之间的协作虚线 -->
+    <rect x="751" y="323" width="26" height="18" rx="9" fill="#FFFFFF" stroke="#BFD3F8"/>
+    <text x="764" y="335.5" font-size="9.2" class="b c" fill="#1D4ED8">协作</text>
+    <line x1="754" y1="360" x2="774" y2="360" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3" marker-start="url(#cS)" marker-end="url(#cE)"/>
+
+    <rect x="1089" y="323" width="26" height="18" rx="9" fill="#FFFFFF" stroke="#BFD3F8"/>
+    <text x="1102" y="335.5" font-size="9.2" class="b c" fill="#1D4ED8">协作</text>
+    <line x1="1092" y1="360" x2="1112" y2="360" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3" marker-start="url(#cS)" marker-end="url(#cE)"/>
+  </g>
+
+  <!-- 第三层：缓存引擎与挂载层 -->
+  <g>
+    <!-- Alluxio 实例 -->
+    <rect x="438" y="486" width="88" height="110" rx="14" fill="#EAF2FF" stroke="#8FB6FF" filter="url(#sh)"/>
+    <g transform="translate(482,489)" color="#2563EB"><use href="#pod"/></g>
+    <text x="482" y="553" font-size="13.4" class="b c" fill="#1D4ED8">Alluxio</text>
+    <text x="482" y="569" font-size="8.8" class="mu c">由 Runtime 实例化</text>
+
+    <!-- JindoFS 实例 -->
+    <rect x="536" y="486" width="88" height="110" rx="14" fill="#FFF2E6" stroke="#F1B183" filter="url(#sh)"/>
+    <g transform="translate(580,489)" color="#E0691A"><use href="#pod"/></g>
+    <text x="580" y="553" font-size="13.4" class="b c" fill="#C2570F">JindoFS</text>
+    <text x="580" y="569" font-size="8.8" class="mu c">由 Runtime 实例化</text>
+
+    <!-- JuiceFS 实例 -->
+    <rect x="634" y="486" width="88" height="110" rx="14" fill="#E8F7F0" stroke="#7BCFAE" filter="url(#sh)"/>
+    <g transform="translate(678,489)" color="#168F62"><use href="#pod"/></g>
+    <text x="678" y="553" font-size="13.4" class="b c" fill="#0F7A53">JuiceFS</text>
+    <text x="678" y="569" font-size="8.8" class="mu c">由 Runtime 实例化</text>
+
+    <!-- EFC 实例 -->
+    <rect x="732" y="486" width="88" height="110" rx="14" fill="#FFF7D8" stroke="#E2C157" filter="url(#sh)"/>
+    <g transform="translate(776,489)" color="#C28D0C"><use href="#pod"/></g>
+    <text x="776" y="553" font-size="13.4" class="b c" fill="#9A6D05">EFC</text>
+    <text x="776" y="569" font-size="8.8" class="mu c">由 Runtime 实例化</text>
+
+    <!-- Out-of-tree Engines 实例 -->
+    <rect x="830" y="486" width="88" height="110" rx="14" fill="#F1F4F8" stroke="#A8B4C4" filter="url(#sh)"/>
+    <g transform="translate(874,489)" color="#64748B"><use href="#pod"/></g>
+    <text x="874" y="546" font-size="9.8" class="b c" fill="#475569">Out-of-tree</text>
+    <text x="874" y="559" font-size="9.8" class="b c" fill="#475569">Engines</text>
+    <text x="874" y="574" font-size="8.6" class="mu c">由 Runtime 实例化</text>
+
+    <!-- 业务 Pod 读缓存小流程框 -->
+    <rect x="940" y="486" width="240" height="138" rx="14" fill="#FFFFFF" stroke="#7A8CA5" stroke-width="1.6" stroke-dasharray="6 5" filter="url(#sh)"/>
+    <text x="952" y="508" font-size="11.7" class="b">业务 Pod 读缓存</text>
+    <circle cx="1158" cy="502" r="12" fill="#0B3B5E" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="1158" y="506.3" font-size="12" class="b wh c">5</text>
+    <text x="1142" y="506" font-size="10.1" class="b e" fill="#0B3B5E">就近读取</text>
+
+    <rect x="951" y="526" width="62" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="974" y="535" width="16" height="13" rx="4" fill="#334155"/>
+    <rect x="972" y="532" width="20" height="6" rx="3" fill="#475569"/>
+    <path d="M980,538 L986,541.5 L980,545 Z" fill="#FFFFFF"/>
+    <text x="982" y="565" font-size="10.8" class="b c">App Pod</text>
+    <text x="982" y="580" font-size="8.9" class="mu c">业务 Pod</text>
+
+    <line x1="1015" y1="558" x2="1026" y2="558" stroke="#475569" stroke-width="2" marker-end="url(#mini)"/>
+
+    <rect x="1029" y="526" width="62" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="1051" y="534" width="18" height="14" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+    <line x1="1055" y1="541" x2="1065" y2="541" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="1065" cy="537.5" r="1.2" fill="#475569"/>
+    <text x="1060" y="565" font-size="10.9" class="b c">Mount</text>
+    <text x="1060" y="580" font-size="8.6" class="mu c">CSI / FUSE</text>
+
+    <line x1="1093" y1="558" x2="1104" y2="558" stroke="#475569" stroke-width="2" marker-end="url(#mini)"/>
+
+    <rect x="1107" y="526" width="62" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <ellipse cx="1138" cy="536" rx="8.5" ry="3" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+    <path d="M1129.5 536 V545 A8.5 3 0 0 0 1146.5 545 V536" fill="none" stroke="#475569" stroke-width="1.4"/>
+    <text x="1138" y="565" font-size="10.6" class="b c">Cache</text>
+    <text x="1138" y="578" font-size="10.6" class="b c">Engine</text>
+    <text x="1060" y="611" font-size="9.5" class="mu c">App Pod → Mount → Cache Engine</text>
+
+    <!-- 主干箭头 2：实例化 -->
+    <line x1="650" y1="414" x2="650" y2="484" stroke="#0B3B5E" stroke-width="5" stroke-linecap="round" marker-end="url(#flow)"/>
+    <circle cx="650" cy="440" r="13" fill="#0B3B5E" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="650" y="444.5" font-size="13" class="b wh c">2</text>
+    <rect x="684" y="423" width="84" height="34" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="726" y="437" font-size="9.6" class="b c" fill="#0B3B5E">实例化</text>
+    <text x="726" y="451" font-size="9.6" class="b c" fill="#0B3B5E">Controller 创建</text>
+
+    <!-- 主干箭头 3：挂载编排 -->
+    <line x1="1060" y1="414" x2="1060" y2="522" stroke="#0B3B5E" stroke-width="5" stroke-linecap="round" marker-end="url(#flow)"/>
+    <circle cx="1060" cy="443" r="13" fill="#0B3B5E" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="1060" y="447.5" font-size="13" class="b wh c">3</text>
+    <rect x="1075" y="432" width="62" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1106" y="447.2" font-size="10.2" class="b c" fill="#0B3B5E">挂载编排</text>
+
+    <!-- 主干箭头 4：缓存感知调度 -->
+    <line x1="1272" y1="414" x2="1272" y2="698" stroke="#0B3B5E" stroke-width="5" stroke-linecap="round" marker-end="url(#flow)"/>
+    <circle cx="1272" cy="445" r="13" fill="#0B3B5E" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="1272" y="449.5" font-size="13" class="b wh c">4</text>
+    <text x="1258" y="477" font-size="10.8" class="b e" fill="#0B3B5E">影响 Kube-scheduler</text>
+  </g>
+
+  <!-- 第四层：K8s 底座与底层存储 -->
+  <g>
+    <!-- 虚线与「存储源」标签 -->
+    <line x1="936" y1="674" x2="936" y2="866" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <rect x="904" y="676" width="64" height="22" rx="11" fill="#EEF2F8" stroke="#94A3B8"/>
+    <text x="936" y="691" font-size="10.6" class="b c" fill="#475569">存储源</text>
+
+    <!-- Kubernetes 蓝色组件条 -->
+    <text x="980" y="688" font-size="11.2" class="b" fill="#334155">Kubernetes 底座组件</text>
+
+    <rect x="980" y="700" width="372" height="40" rx="9" fill="url(#gBlueBar)" filter="url(#sh)"/>
+    <circle cx="1001" cy="720" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M1001 716 V720 L1004.5 722.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="1020" y="725" font-size="13.2" class="b wh">Kube-scheduler</text>
+    <text x="1340" y="724.6" font-size="10.1" class="e" fill="#D7E4FF">调度器 · 接收缓存感知建议</text>
+
+    <rect x="980" y="748" width="372" height="40" rx="9" fill="url(#gBlueBar)" filter="url(#sh)"/>
+    <rect x="994" y="761" width="14" height="3.6" rx="1.3" fill="#FFFFFF"/><rect x="994" y="767" width="14" height="3.6" rx="1.3" fill="#FFFFFF"/><rect x="994" y="773" width="14" height="3.6" rx="1.3" fill="#FFFFFF"/>
+    <text x="1020" y="773" font-size="13.2" class="b wh">Kube-apiserver</text>
+    <text x="1340" y="772.6" font-size="10.1" class="e" fill="#D7E4FF">API 服务器 · 统一入口</text>
+
+    <rect x="980" y="796" width="372" height="40" rx="9" fill="url(#gBlueBar)" filter="url(#sh)"/>
+    <g stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" fill="none">
+      <line x1="994" y1="810" x2="1008" y2="810"/><line x1="994" y1="816" x2="1008" y2="816"/><line x1="994" y1="822" x2="1008" y2="822"/>
+    </g>
+    <circle cx="999" cy="810" r="2" fill="#FFFFFF"/><circle cx="1004" cy="816" r="2" fill="#FFFFFF"/><circle cx="998" cy="822" r="2" fill="#FFFFFF"/>
+    <text x="1020" y="821" font-size="13.2" class="b wh">Kube-controller-manager</text>
+    <text x="1340" y="820.6" font-size="10.1" class="e" fill="#D7E4FF">控制器管理器</text>
+
+    <!-- 引擎实例组到存储源的双向访问总线 -->
+    <path d="M482 596 V616 M580 596 V616 M678 596 V616 M776 596 V616 M874 596 V616 M238 616 H874" fill="none" stroke="#4B647F" stroke-width="2"/>
+    <g stroke="#4B647F" stroke-width="2.4" marker-start="url(#aS)" marker-end="url(#aE)">
+      <line x1="238" y1="618" x2="238" y2="744"/><line x1="426" y1="618" x2="426" y2="744"/>
+      <line x1="614" y1="618" x2="614" y2="744"/><line x1="802" y1="618" x2="802" y2="744"/>
+    </g>
+    <rect x="463" y="674" width="114" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <circle cx="488" cy="688" r="10.5" fill="#0B3B5E" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="488" y="692.2" font-size="11.4" class="b wh c">5</text>
+    <text x="504" y="692.6" font-size="11.2" class="b" fill="#0B3B5E">回源 / 缓存</text>
+
+    <!-- 底层存储：圆柱体 -->
+    <g stroke="#64748B" stroke-width="1.8">
+      <path d="M150 758 V846 A88 12 0 0 0 326 846 V758 Z" fill="#EEF3F9"/>
+      <ellipse cx="238" cy="758" rx="88" ry="12" fill="#DCE6F2"/>
+    </g>
+    <text x="238" y="806" font-size="15.5" class="b c" fill="#334155">OSS</text>
+    <text x="238" y="824" font-size="10" class="mu c">对象存储</text>
+
+    <g stroke="#64748B" stroke-width="1.8">
+      <path d="M338 758 V846 A88 12 0 0 0 514 846 V758 Z" fill="#EEF3F9"/>
+      <ellipse cx="426" cy="758" rx="88" ry="12" fill="#DCE6F2"/>
+    </g>
+    <text x="426" y="806" font-size="15.5" class="b c" fill="#334155">NAS</text>
+    <text x="426" y="824" font-size="10" class="mu c">文件存储</text>
+
+    <g stroke="#64748B" stroke-width="1.8">
+      <path d="M526 758 V846 A88 12 0 0 0 702 846 V758 Z" fill="#EEF3F9"/>
+      <ellipse cx="614" cy="758" rx="88" ry="12" fill="#DCE6F2"/>
+    </g>
+    <text x="614" y="806" font-size="15.5" class="b c" fill="#334155">Ceph</text>
+    <text x="614" y="824" font-size="10" class="mu c">分布式存储</text>
+
+    <g stroke="#64748B" stroke-width="1.8">
+      <path d="M714 758 V846 A88 12 0 0 0 890 846 V758 Z" fill="#EEF3F9"/>
+      <ellipse cx="802" cy="758" rx="88" ry="12" fill="#DCE6F2"/>
+    </g>
+    <text x="802" y="806" font-size="15.5" class="b c" fill="#334155">HDFS</text>
+    <text x="802" y="824" font-size="10" class="mu c">大数据文件系统</text>
+  </g>
+
+
+</svg>

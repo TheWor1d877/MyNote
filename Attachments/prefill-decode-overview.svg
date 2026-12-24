@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" width="1440" height="700" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="ah-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="700" fill="#FFFFFF"/>
+
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#0F172A">Prefill 与 Decode 整体节奏对比</text>
+  <text x="40" y="74" font-size="13.5" fill="#64748B">同一套权重与层结构：Prefill 把 10 个输入 token 一次铺开并行算完；Decode 每步只喂 1 个 token，串行循环直到生成结束。</text>
+
+  <!-- legend -->
+  <g font-size="11.5" fill="#475569">
+    <rect x="950" y="26" width="14" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="970" y="38">批量并行 / 已有 Cache</text>
+    <rect x="1120" y="26" width="14" height="14" rx="3" fill="#FFEDD5" stroke="#EA580C"/>
+    <text x="1140" y="38">逐 token / 新增</text>
+    <rect x="1260" y="26" width="14" height="14" rx="3" fill="#F1F5F9" stroke="#94A3B8"/>
+    <text x="1280" y="38">用完丢弃的 Q</text>
+  </g>
+
+  <!-- ================= LEFT: PREFILL ================= -->
+  <rect x="30" y="100" width="640" height="560" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="52" y="134" font-size="19" font-weight="700" fill="#1D4ED8">Prefill｜批量并行</text>
+  <text x="52" y="157" font-size="12.5" fill="#475569">一次把 10 个输入 token 全部铺开，10 个位置一起算</text>
+
+  <rect x="52" y="170" width="596" height="54" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="68" y="192" font-size="15" font-weight="700" fill="#1E3A8A">① 10 个 token 一次性铺开</text>
+  <text x="68" y="211" font-size="12" fill="#475569">输入形状 10×d（token id → Embedding，10 个位置同时在手里）</text>
+  <line x1="350" y1="224" x2="350" y2="242" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="52" y="244" width="596" height="54" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="68" y="266" font-size="15" font-weight="700" fill="#1E3A8A">② 批量投影 Q / K / V</text>
+  <text x="68" y="285" font-size="12" fill="#475569">用本层 Wq/Wk/Wv 同时乘 10 个位置，三份结果各 10×d（批量并行）</text>
+  <line x1="350" y1="298" x2="350" y2="316" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="52" y="318" width="596" height="54" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="68" y="340" font-size="15" font-weight="700" fill="#1E3A8A">③ Causal Attention</text>
+  <text x="68" y="359" font-size="12" fill="#475569">Q × K^T 得 10×10 分数 → 加下三角 causal mask → softmax → 权重乘 V</text>
+  <line x1="350" y1="372" x2="350" y2="390" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="52" y="392" width="596" height="54" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="68" y="414" font-size="15" font-weight="700" fill="#1E3A8A">④ K/V 写入 KV Cache（10×d）</text>
+  <text x="68" y="433" font-size="12" fill="#475569">每层独立存一份；Q 用完即丢弃，不进入 Cache</text>
+  <line x1="350" y1="446" x2="350" y2="464" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="52" y="466" width="596" height="54" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="68" y="488" font-size="15" font-weight="700" fill="#1E3A8A">⑤ 采样第 1 个输出 token（分界点）</text>
+  <text x="68" y="507" font-size="12" fill="#475569">取最后一层第 10 个位置的输出 1×d → LM Head → softmax → 总序列第 11 个 token</text>
+
+  <text x="52" y="572" font-size="12.5" font-weight="600" fill="#1D4ED8">阶段产物：第 1 个输出 token ＝ Prefill 与 Decode 的分界点</text>
+  <text x="52" y="596" font-size="12" fill="#64748B">Prefill 结束时，每层 KV Cache 都是 10×d，没有第 11 个位置的 K/V。</text>
+
+  <!-- ================= RIGHT: DECODE ================= -->
+  <rect x="770" y="100" width="640" height="560" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="792" y="134" font-size="19" font-weight="700" fill="#C2410C">Decode｜逐 token 串行</text>
+  <text x="792" y="157" font-size="12.5" fill="#475569">每步只喂 1 个 token，重复「查历史 → 追加自己」</text>
+
+  <rect x="792" y="170" width="556" height="46" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="806" y="190" font-size="15" font-weight="700" fill="#9A3412">① 每步只喂 1 个 token</text>
+  <text x="806" y="207" font-size="12" fill="#475569">输入形状 1×d（上一步刚采样出的输出 token，1 个位置）</text>
+  <line x1="1070" y1="216" x2="1070" y2="230" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="792" y="232" width="556" height="46" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="806" y="252" font-size="15" font-weight="700" fill="#9A3412">② 投影 q / k / v</text>
+  <text x="806" y="269" font-size="12" fill="#475569">各 1×d，只算当前这 1 个位置，没有批量</text>
+  <line x1="1070" y1="278" x2="1070" y2="292" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="792" y="294" width="556" height="46" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="806" y="314" font-size="15" font-weight="700" fill="#9A3412">③ k/v 追加进 KV Cache</text>
+  <text x="806" y="331" font-size="12" fill="#475569">10×d → 11×d → 12×d …，每步只在末尾追加 1 行（橙色）</text>
+  <line x1="1070" y1="340" x2="1070" y2="354" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="792" y="356" width="556" height="46" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="806" y="376" font-size="15" font-weight="700" fill="#9A3412">④ 当前 q 查全部历史 K</text>
+  <text x="806" y="393" font-size="12" fill="#475569">q（1×d）乘 Cache 中全部 K（t×d 转置）→ 分数 1×t，蓝色即已有 Cache</text>
+  <line x1="1070" y1="402" x2="1070" y2="416" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="792" y="418" width="556" height="46" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="806" y="438" font-size="15" font-weight="700" fill="#9A3412">⑤ softmax → 乘 V_cache → 输出 1×d</text>
+  <text x="806" y="455" font-size="12" fill="#475569">过 LM Head 与采样，得到下一个输出 token</text>
+  <line x1="1070" y1="464" x2="1070" y2="478" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="792" y="480" width="556" height="46" rx="9" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="806" y="500" font-size="15" font-weight="700" fill="#9F1239">⑥ 回到 ①，下一步循环</text>
+  <text x="806" y="517" font-size="12" fill="#475569">新采样的 token 成为下一步输入，Cache 长度每次 +1</text>
+
+  <!-- loop arrow -->
+  <polyline points="1348,503 1364,503 1364,193 1350,193" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-orange)"/>
+  <text x="1389" y="352" font-size="11.5" fill="#C2410C" transform="rotate(90 1389 352)" text-anchor="middle">循环：每步重复</text>
+
+  <!-- divider -->
+  <line x1="720" y1="100" x2="720" y2="660" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 6"/>
+
+  <!-- connector: prefill output token -> decode step 1 -->
+  <polyline points="648,493 700,493 700,193 786,193" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-amber)"/>
+
+  <!-- boundary badge -->
+  <rect x="670" y="556" width="100" height="82" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="720" y="578" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">第 1 个输出</text>
+  <text x="720" y="594" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">token</text>
+  <line x1="684" y1="603" x2="756" y2="603" stroke="#F59E0B" stroke-width="1"/>
+  <text x="720" y="619" font-size="11" font-weight="600" fill="#92400E" text-anchor="middle">两阶段分界点</text>
+  <text x="720" y="634" font-size="10" fill="#B45309" text-anchor="middle">Prefill 产出</text>
+
+  <text x="792" y="572" font-size="12.5" font-weight="600" fill="#C2410C">终止条件：采样到结束符或达到最大长度；本示例共生成 5 个输出 token</text>
+  <text x="792" y="596" font-size="12" fill="#64748B">第 5 个输出 token 不再喂回模型，因此最终 Cache 停在 14。</text>
+</svg>

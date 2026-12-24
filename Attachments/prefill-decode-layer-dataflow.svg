@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="ah-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+    <marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="940" fill="#FFFFFF"/>
+
+  <text x="30" y="44" font-size="26" font-weight="700" fill="#0F172A">单层数据流对照：Prefill 批量 vs Decode 单步</text>
+  <text x="30" y="72" font-size="13.5" fill="#64748B">同一套层模板（投影 → Attention → 输出）：差别在输入行数、K 的来源，以及 Q 的去向。</text>
+
+  <g font-size="11.5" fill="#475569">
+    <rect x="930" y="28" width="14" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="950" y="40">已有 Cache / 历史 K、V</text>
+    <rect x="1110" y="28" width="14" height="14" rx="3" fill="#FFEDD5" stroke="#EA580C"/>
+    <text x="1130" y="40">新增 / 未命中</text>
+    <rect x="1230" y="28" width="14" height="14" rx="3" fill="#F1F5F9" stroke="#94A3B8"/>
+    <text x="1250" y="40">用完丢弃的 Q</text>
+  </g>
+
+  <!-- ================= UPPER: PREFILL ================= -->
+  <rect x="30" y="96" width="1340" height="396" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="52" y="128" font-size="18" font-weight="700" fill="#1D4ED8">Prefill：批量并行（10 个位置一次算完）</text>
+
+  <!-- main row -->
+  <rect x="50" y="170" width="130" height="64" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="115" y="197" font-size="14.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">输入 10×d</text>
+  <text x="115" y="215" font-size="11.5" fill="#475569" text-anchor="middle">10 个 token</text>
+  <line x1="180" y1="202" x2="211" y2="202" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="215" y="170" width="160" height="64" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="295" y="197" font-size="14.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">批量投影 Q/K/V</text>
+  <text x="295" y="215" font-size="11.5" fill="#475569" text-anchor="middle">各 10×d（10 位置并行）</text>
+  <line x1="375" y1="202" x2="406" y2="202" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="410" y="170" width="210" height="64" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="515" y="197" font-size="14.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">Q × K^T → 10×10</text>
+  <text x="515" y="215" font-size="11.5" fill="#475569" text-anchor="middle">加下三角 causal mask</text>
+  <line x1="620" y1="202" x2="651" y2="202" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="655" y="170" width="140" height="64" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="725" y="197" font-size="14.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">softmax</text>
+  <text x="725" y="215" font-size="11.5" fill="#475569" text-anchor="middle">权重 10×10</text>
+  <line x1="795" y1="202" x2="826" y2="202" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="830" y="170" width="180" height="64" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="920" y="197" font-size="14.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">× V → 输出 10×d</text>
+  <text x="920" y="215" font-size="11.5" fill="#475569" text-anchor="middle">每一行是该位置的输出</text>
+
+  <!-- prefill products note -->
+  <rect x="1070" y="170" width="270" height="150" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1086" y="196" font-size="13" font-weight="700" fill="#334155">本层产物（Prefill）</text>
+  <text x="1086" y="220" font-size="12" fill="#475569">① 输出 10×d（送往下一层）</text>
+  <text x="1086" y="242" font-size="12" fill="#1D4ED8">② K/V 写入 Cache 10×d（蓝）</text>
+  <text x="1086" y="264" font-size="12" fill="#64748B">③ Q 用完丢弃（灰），不留存</text>
+  <text x="1086" y="292" font-size="11.5" fill="#64748B">Prefill 内部没有「历史」，历史</text>
+  <text x="1086" y="308" font-size="11.5" fill="#64748B">就是它自己刚算出的这些 K/V。</text>
+
+  <!-- K/V cache (blue) -->
+  <line x1="295" y1="234" x2="295" y2="294" stroke="#2563EB" stroke-width="1.6" marker-end="url(#ah-blue)"/>
+  <text x="304" y="270" font-size="11.5" fill="#1D4ED8">K/V（蓝）</text>
+  <rect x="215" y="298" width="190" height="54" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="310" y="321" font-size="13" font-weight="700" fill="#1E3A8A" text-anchor="middle">写入本层 KV Cache</text>
+  <text x="310" y="339" font-size="11.5" fill="#1E40AF" text-anchor="middle">10×d（已有 Cache ＝ 蓝色）</text>
+
+  <!-- Q discard (gray) -->
+  <polyline points="430,234 430,262 725,262 725,294" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-gray)"/>
+  <rect x="655" y="298" width="140" height="54" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="725" y="321" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">Q 丢弃</text>
+  <text x="725" y="339" font-size="11.5" fill="#64748B" text-anchor="middle">不写入 Cache</text>
+
+  <!-- causal mask grid -->
+  <line x1="515" y1="234" x2="515" y2="276" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <g stroke="#94A3B8" stroke-width="0.6">
+    <!-- 10x10 grid, lower triangle blue, upper triangle gray -->
+    <rect x="460" y="280" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="484" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="496" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="508" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="520" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="532" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="544" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="280" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="280" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="292" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="292" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="496" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="508" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="520" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="532" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="544" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="292" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="292" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="304" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="304" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="304" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="304" width="12" height="12" fill="#F1F5F9"/><rect x="508" y="304" width="12" height="12" fill="#F1F5F9"/><rect x="520" y="304" width="12" height="12" fill="#F1F5F9"/><rect x="532" y="304" width="12" height="12" fill="#F1F5F9"/><rect x="544" y="304" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="304" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="304" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="316" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="316" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="316" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="316" width="12" height="12" fill="#BFDBFE"/><rect x="508" y="316" width="12" height="12" fill="#F1F5F9"/><rect x="520" y="316" width="12" height="12" fill="#F1F5F9"/><rect x="532" y="316" width="12" height="12" fill="#F1F5F9"/><rect x="544" y="316" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="316" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="316" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="328" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="328" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="328" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="328" width="12" height="12" fill="#BFDBFE"/><rect x="508" y="328" width="12" height="12" fill="#BFDBFE"/><rect x="520" y="328" width="12" height="12" fill="#F1F5F9"/><rect x="532" y="328" width="12" height="12" fill="#F1F5F9"/><rect x="544" y="328" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="328" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="328" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="340" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="340" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="340" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="340" width="12" height="12" fill="#BFDBFE"/><rect x="508" y="340" width="12" height="12" fill="#BFDBFE"/><rect x="520" y="340" width="12" height="12" fill="#BFDBFE"/><rect x="532" y="340" width="12" height="12" fill="#F1F5F9"/><rect x="544" y="340" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="340" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="340" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="508" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="520" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="532" y="352" width="12" height="12" fill="#BFDBFE"/><rect x="544" y="352" width="12" height="12" fill="#F1F5F9"/><rect x="556" y="352" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="352" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="508" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="520" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="532" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="544" y="364" width="12" height="12" fill="#BFDBFE"/><rect x="556" y="364" width="12" height="12" fill="#F1F5F9"/><rect x="568" y="364" width="12" height="12" fill="#F1F5F9"/>
+    <rect x="460" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="472" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="484" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="496" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="508" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="520" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="532" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="544" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="556" y="376" width="12" height="12" fill="#BFDBFE"/><rect x="568" y="376" width="12" height="12" fill="#F1F5F9"/>
+  </g>
+  <text x="520" y="412" font-size="11.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">10×10 分数矩阵：下三角可见（第 i 行只看 j ≤ i）</text>
+
+  <!-- ================= LOWER: DECODE ================= -->
+  <rect x="30" y="516" width="1340" height="396" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="52" y="548" font-size="18" font-weight="700" fill="#C2410C">Decode：单步（只喂 1 个 token）</text>
+  <text x="410" y="548" font-size="12.5" fill="#475569">以「生成第 2 个输出 token」为例：当前 k/v 追加进 Cache，q 查全部历史 K</text>
+
+  <!-- q path arc -->
+  <polyline points="295,596 295,582 750,582 750,596" fill="none" stroke="#EA580C" stroke-width="1.5" marker-end="url(#ah-orange)"/>
+  <text x="520" y="576" font-size="11.5" fill="#C2410C" text-anchor="middle">q（1×d，新增）直接去查历史 K</text>
+
+  <rect x="50" y="600" width="130" height="64" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="115" y="627" font-size="14.5" font-weight="700" fill="#9A3412" text-anchor="middle">输入 1×d</text>
+  <text x="115" y="645" font-size="11.5" fill="#475569" text-anchor="middle">最新 1 个 token</text>
+  <line x1="180" y1="632" x2="211" y2="632" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="215" y="600" width="160" height="64" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="295" y="627" font-size="14.5" font-weight="700" fill="#9A3412" text-anchor="middle">投影 q / k / v</text>
+  <text x="295" y="645" font-size="11.5" fill="#475569" text-anchor="middle">各 1×d（单点，无批量）</text>
+  <line x1="375" y1="632" x2="406" y2="632" stroke="#EA580C" stroke-width="1.5" marker-end="url(#ah-orange)"/>
+  <text x="390" y="622" font-size="10.5" fill="#C2410C" text-anchor="middle">k/v</text>
+
+  <rect x="410" y="600" width="210" height="64" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="515" y="627" font-size="14.5" font-weight="700" fill="#9A3412" text-anchor="middle">k/v 追加进 Cache</text>
+  <text x="515" y="645" font-size="11.5" fill="#475569" text-anchor="middle">10×d → 11×d（新增 1 行橙）</text>
+  <line x1="620" y1="632" x2="651" y2="632" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="636" y="622" font-size="10.5" fill="#475569" text-anchor="middle">11 行</text>
+
+  <rect x="655" y="600" width="190" height="64" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="750" y="627" font-size="14.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">q 查全部历史 K</text>
+  <text x="750" y="645" font-size="11.5" fill="#475569" text-anchor="middle">1×d 乘 11×d 的转置 → 1×11</text>
+  <line x1="845" y1="632" x2="876" y2="632" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="880" y="600" width="210" height="64" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="985" y="627" font-size="14" font-weight="700" fill="#9A3412" text-anchor="middle">softmax → × V_cache</text>
+  <text x="985" y="645" font-size="11.5" fill="#475569" text-anchor="middle">输出 1×d（11 行 V 加权求和）</text>
+
+  <!-- decode cache strip -->
+  <line x1="295" y1="664" x2="295" y2="700" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah-orange)"/>
+  <g stroke-width="1">
+    <rect x="215" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="234" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="253" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="272" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="291" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="310" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="329" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="348" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="367" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/><rect x="386" y="704" width="16" height="14" fill="#DBEAFE" stroke="#2563EB"/>
+    <rect x="405" y="704" width="16" height="14" fill="#FFEDD5" stroke="#EA580C"/>
+  </g>
+  <text x="438" y="716" font-size="12" fill="#475569">Cache 10 行（蓝，已有）＋ 1 行（橙，本次新增）→ 11×d</text>
+
+  <rect x="215" y="748" width="875" height="120" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="235" y="774" font-size="13" font-weight="700" fill="#334155">与 Prefill 的差别（同一层模板）</text>
+  <text x="235" y="798" font-size="12" fill="#475569">· 输入从 10×d 变成 1×d，只投影当前 1 个位置的 q/k/v</text>
+  <text x="235" y="820" font-size="12" fill="#475569">· K/V 不是一次写满 10 行，而是每步在 Cache 末尾追加 1 行（橙色）</text>
+  <text x="235" y="842" font-size="12" fill="#475569">· Attention 从 10×10 下三角 mask，变成 1 个 q 对 Cache 全部 11 个 K（蓝色为主）</text>
+</svg>

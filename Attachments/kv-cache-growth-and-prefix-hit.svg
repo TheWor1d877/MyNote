@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="ah-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="760" fill="#FFFFFF"/>
+
+  <text x="30" y="44" font-size="26" font-weight="700" fill="#0F172A">KV Cache 增长时间线与前缀缓存命中示意</text>
+  <text x="30" y="72" font-size="13.5" fill="#64748B">左：Cache 随生成步数增长，停在第 5 个输出 token 之后；右：命中的 32 个 token 直接复用，只把未命中的 8 个送进模型。</text>
+
+  <g font-size="11.5" fill="#475569">
+    <rect x="960" y="28" width="14" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="980" y="40">已有 Cache / 命中</text>
+    <rect x="1115" y="28" width="14" height="14" rx="3" fill="#FFEDD5" stroke="#EA580C"/>
+    <text x="1135" y="40">新增 / 未命中</text>
+  </g>
+
+  <!-- ================= LEFT: CACHE GROWTH ================= -->
+  <rect x="30" y="96" width="620" height="620" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="52" y="130" font-size="18" font-weight="700" fill="#1D4ED8">① Cache 增长时间线</text>
+
+  <!-- axes -->
+  <line x1="110" y1="160" x2="110" y2="640" stroke="#94A3B8" stroke-width="1.4"/>
+  <line x1="110" y1="640" x2="628" y2="640" stroke="#94A3B8" stroke-width="1.4"/>
+  <g font-size="11.5" fill="#64748B" text-anchor="end">
+    <text x="100" y="582">10</text>
+    <text x="100" y="520">11</text>
+    <text x="100" y="458">12</text>
+    <text x="100" y="396">13</text>
+    <text x="100" y="334">14</text>
+    <text x="100" y="272">15</text>
+  </g>
+  <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="110" y1="578" x2="628" y2="578"/>
+    <line x1="110" y1="516" x2="628" y2="516"/>
+    <line x1="110" y1="454" x2="628" y2="454"/>
+    <line x1="110" y1="392" x2="628" y2="392"/>
+    <line x1="110" y1="330" x2="628" y2="330"/>
+    <line x1="110" y1="268" x2="628" y2="268"/>
+  </g>
+  <text x="60" y="410" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 60 410)">Cache 长度（行数）</text>
+  <text x="628" y="698" font-size="12" fill="#64748B" text-anchor="end">生成进度</text>
+
+  <!-- x labels -->
+  <g font-size="11.5" fill="#475569" text-anchor="middle">
+    <text x="165" y="662">Prefill 后</text>
+    <text x="245" y="662">生成第 2 个</text>
+    <text x="325" y="662">生成第 3 个</text>
+    <text x="405" y="662">生成第 4 个</text>
+    <text x="485" y="662">生成第 5 个</text>
+    <text x="578" y="662" fill="#94A3B8">若生成第 6 个</text>
+  </g>
+
+  <!-- solid growth line -->
+  <polyline points="165,578 245,516 325,454 405,392 485,330" fill="none" stroke="#2563EB" stroke-width="3"/>
+  <!-- dashed potential step -->
+  <line x1="485" y1="330" x2="565" y2="268" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="6 5"/>
+
+  <!-- points -->
+  <g>
+    <circle cx="165" cy="578" r="6" fill="#2563EB"/><circle cx="165" cy="578" r="2.5" fill="#FFFFFF"/>
+    <circle cx="245" cy="516" r="6" fill="#2563EB"/><circle cx="245" cy="516" r="2.5" fill="#FFFFFF"/>
+    <circle cx="325" cy="454" r="6" fill="#2563EB"/><circle cx="325" cy="454" r="2.5" fill="#FFFFFF"/>
+    <circle cx="405" cy="392" r="6" fill="#2563EB"/><circle cx="405" cy="392" r="2.5" fill="#FFFFFF"/>
+    <circle cx="485" cy="330" r="7" fill="#2563EB"/><circle cx="485" cy="330" r="3" fill="#FFFFFF"/>
+    <circle cx="565" cy="268" r="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.4"/>
+  </g>
+
+  <!-- value labels -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="165" y="562" fill="#1D4ED8">10</text>
+    <text x="245" y="500" fill="#1D4ED8">11</text>
+    <text x="325" y="438" fill="#1D4ED8">12</text>
+    <text x="405" y="376" fill="#1D4ED8">13</text>
+    <text x="466" y="320" fill="#1D4ED8">14</text>
+    <text x="580" y="288" fill="#EA580C">15</text>
+  </g>
+
+  <!-- annotation box -->
+  <rect x="150" y="168" width="458" height="86" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="168" y="192" font-size="12.5" font-weight="700" fill="#92400E">最终停在第 5 个输出 token 生成后：Cache = 14</text>
+  <text x="168" y="214" font-size="12" fill="#475569">· Prefill 写入 10 行；每生成 1 个新 token，下一步才把上一个追加 1 行</text>
+  <text x="168" y="235" font-size="12" fill="#C2410C">· 若生成第 6 个才变 15（第 5 个从未喂回模型，其 K/V 没算过）</text>
+  <line x1="485" y1="254" x2="485" y2="318" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- ================= RIGHT: PREFIX CACHE HIT ================= -->
+  <rect x="680" y="96" width="690" height="620" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="702" y="130" font-size="18" font-weight="700" fill="#1D4ED8">② 前缀缓存命中（40 个 token：命中 32 ＋ 未命中 8）</text>
+
+  <text x="712" y="166" font-size="12" fill="#475569">prompt 共 40 个 token（块大小 16，前 2 个完整块命中）</text>
+
+  <!-- 40 token cells: 32 blue + 8 orange, cell 13, pitch 15, start x=712 -->
+  <g stroke-width="1">
+    <!-- 32 blue -->
+    <rect x="712" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="727" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="742" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="757" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="772" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="787" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="802" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="817" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="832" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="847" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="862" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="877" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="892" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="907" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="922" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="937" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/>
+    <rect x="952" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="967" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="982" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="997" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1012" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1027" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1042" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1057" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1072" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1087" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1102" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1117" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1132" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1147" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1162" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/><rect x="1177" y="178" width="13" height="30" fill="#DBEAFE" stroke="#2563EB"/>
+    <!-- 8 orange: x 1192 .. 1307 -->
+    <rect x="1192" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1207" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1222" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1237" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1252" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1267" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1282" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/><rect x="1297" y="178" width="13" height="30" fill="#FFEDD5" stroke="#EA580C"/>
+  </g>
+
+  <!-- brackets -->
+  <path d="M712,214 v6 h472 v-6" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+  <path d="M1192,214 v6 h124 v-6" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="948" y="238" font-size="12.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">命中 32 个 token：复用已有物理块，不重算、不重写</text>
+  <text x="1254" y="238" font-size="12.5" font-weight="600" fill="#C2410C" text-anchor="middle">未命中 8 个：</text>
+  <text x="1254" y="254" font-size="12.5" font-weight="600" fill="#C2410C" text-anchor="middle">送进模型</text>
+
+  <!-- Q boxes aligned with orange cells -->
+  <text x="1184" y="359" font-size="12" fill="#9A3412" text-anchor="end">这 8 个 token 的 Q：</text>
+  <g>
+    <rect x="1192" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1207" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1222" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1237" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1252" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1267" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1282" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/><rect x="1297" y="345" width="13" height="28" rx="3" fill="#FFEDD5" stroke="#EA580C"/>
+  </g>
+  <g font-size="10.5" fill="#9A3412" text-anchor="middle">
+    <text x="1198" y="364">q</text><text x="1213" y="364">q</text><text x="1228" y="364">q</text><text x="1243" y="364">q</text><text x="1258" y="364">q</text><text x="1273" y="364">q</text><text x="1288" y="364">q</text><text x="1303" y="364">q</text>
+  </g>
+  <!-- guide lines from orange cells to Q -->
+  <g stroke="#FDBA74" stroke-width="1" stroke-dasharray="2 3">
+    <line x1="1198" y1="208" x2="1198" y2="345"/>
+    <line x1="1303" y1="208" x2="1303" y2="345"/>
+  </g>
+
+  <!-- attention connections -->
+  <g stroke="#2563EB" stroke-width="1.3" opacity="0.8">
+    <line x1="1198" y1="373" x2="760" y2="470"/>
+    <line x1="1213" y1="373" x2="850" y2="470"/>
+    <line x1="1228" y1="373" x2="940" y2="470"/>
+    <line x1="1243" y1="373" x2="1030" y2="470"/>
+    <line x1="1258" y1="373" x2="1120" y2="470"/>
+    <line x1="1288" y1="373" x2="1140" y2="470"/>
+  </g>
+  <g stroke="#EA580C" stroke-width="1.3" opacity="0.85">
+    <line x1="1198" y1="373" x2="1240" y2="470"/>
+    <line x1="1213" y1="373" x2="1250" y2="470"/>
+    <line x1="1228" y1="373" x2="1260" y2="470"/>
+    <line x1="1243" y1="373" x2="1270" y2="470"/>
+    <line x1="1258" y1="373" x2="1280" y2="470"/>
+    <line x1="1273" y1="373" x2="1288" y2="470"/>
+    <line x1="1288" y1="373" x2="1296" y2="470"/>
+    <line x1="1303" y1="373" x2="1304" y2="470"/>
+  </g>
+
+  <!-- K source boxes -->
+  <rect x="712" y="472" width="472" height="58" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="948" y="498" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">前 32 个命中块的 K（已有 Cache，蓝色）</text>
+  <text x="948" y="518" font-size="12" fill="#1E40AF" text-anchor="middle">直接读，不重算</text>
+
+  <rect x="1192" y="472" width="146" height="58" rx="9" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="1265" y="498" font-size="13" font-weight="700" fill="#9A3412" text-anchor="middle">这 8 个内部 K</text>
+  <text x="1265" y="518" font-size="12" fill="#9A3412" text-anchor="middle">只含位置 ≤ i</text>
+
+  <!-- attention label pill -->
+  <rect x="775" y="405" width="440" height="34" rx="17" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="995" y="427" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">8 个 Q 同时查「前 32 命中块 K」＋「内部 ≤ i 的 K」</text>
+
+  <!-- cache growth bar -->
+  <text x="712" y="574" font-size="12.5" font-weight="700" fill="#334155">本层 Cache：32 → 40，只追加未命中部分</text>
+  <rect x="712" y="584" width="472" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="1184" y="584" width="154" height="28" rx="4" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="948" y="603" font-size="12" font-weight="600" fill="#1E3A8A" text-anchor="middle">32（已有，复用）</text>
+  <text x="1261" y="603" font-size="12" font-weight="600" fill="#9A3412" text-anchor="middle">+8（追加）→ 40</text>
+
+  <text x="712" y="640" font-size="12" fill="#475569">· 输入形状从 40×d 缩小为 8×d；命中块不重算、不重写，物理块直接复用</text>
+  <text x="712" y="662" font-size="12" fill="#475569">· 产出仍然是采样第 1 个输出 token（与无缓存 Prefill 相同）</text>
+
+  <text x="712" y="694" font-size="11.5" fill="#64748B">对照：无缓存 Prefill 要铺 40 个 token、写 40 行 Cache；命中后只铺 8 个 token、只追加 8 行。</text>
+</svg>

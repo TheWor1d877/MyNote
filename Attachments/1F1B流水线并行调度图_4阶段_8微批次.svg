@@ -1,0 +1,630 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="730" viewBox="0 0 1400 730" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">1F1B 流水线并行调度图（4 个阶段，8 个微批次）</title>
+<desc id="chartDesc">时间从左到右为 t=0 到 t=21；纵向为阶段 0 到阶段 3。每个阶段包含 8 个蓝色前向格 F0 到 F7 和 8 个橙色反向格 B0 到 B7，共 64 个操作格。蓝色箭头向右下表示前向传播，橙色箭头向右上表示反向传播。空格与圆点表示流水线气泡。B4 到 B7 用琥珀色光晕标出，构成排空阶梯。</desc>
+<defs>
+  <marker id="arrF" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 5 L 0 9.2 Z" fill="#3C7CBF"/></marker>
+  <marker id="arrB" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 5 L 0 9.2 Z" fill="#C97A22"/></marker>
+  <marker id="arrFStrong" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8.2" markerHeight="8.2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 5 L 0 9.2 Z" fill="#1F5C99"/></marker>
+  <marker id="arrBStrong" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8.2" markerHeight="8.2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 5 L 0 9.2 Z" fill="#B45F06"/></marker>
+  <marker id="arrGray" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 5 L 0 9.2 Z" fill="#526476"/></marker>
+</defs>
+<style>text { font-family: 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }</style>
+<rect x="0" y="0" width="1400" height="730" fill="#ffffff"/>
+<text x="700.0" y="36" text-anchor="middle" font-size="24.5" font-weight="700" fill="#142333">1F1B 流水线并行调度图（4 个阶段，8 个微批次，横轴为时间）</text>
+<text x="700.0" y="60" text-anchor="middle" font-size="12.8" fill="#5E6B78">离散时间步 t = 0–21 · 每一列 = 1 个时间步 · 每个阶段每步最多执行 1 个操作 · 共 64 个操作（32 F + 32 B）</text>
+<rect x="118.0" y="78.0" width="196.0" height="38.0" rx="8" fill="#E7F1FB" stroke="#B9D3EC" stroke-width="1.1"/>
+<text x="216.0" y="93.5" text-anchor="middle" font-size="12.6" font-weight="700" fill="#1F4E79" letter-spacing="0.4">预热 · 填满流水线</text>
+<text x="216.0" y="108.0" text-anchor="middle" font-size="10.6" fill="#1F4E79">t = 0–3 · 只有 F（10 个）</text>
+<rect x="320.0" y="78.0" width="694.0" height="38.0" rx="8" fill="#E8F5EF" stroke="#B7DDC8" stroke-width="1.1"/>
+<text x="667.0" y="93.5" text-anchor="middle" font-size="12.6" font-weight="700" fill="#155C3D" letter-spacing="0.4">稳态 · 1F1B</text>
+<text x="667.0" y="108.0" text-anchor="middle" font-size="10.6" fill="#155C3D">t = 4–17 · F 与 B 重叠；每个阶段在各自窗口内按 1F / 1B 交替</text>
+<rect x="1020.0" y="78.0" width="198.0" height="38.0" rx="8" fill="#FBEFE3" stroke="#EFCDAA" stroke-width="1.1"/>
+<text x="1119.0" y="93.5" text-anchor="middle" font-size="12.6" font-weight="700" fill="#8A4B12" letter-spacing="0.4">冷却 · 排空</text>
+<text x="1119.0" y="108.0" text-anchor="middle" font-size="10.6" fill="#8A4B12">t = 18–21 · 只有 B（6 个）</text>
+<line x1="318.0" y1="119.0" x2="318.0" y2="404" stroke="#A9B4BF" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+<line x1="1018.0" y1="119.0" x2="1018.0" y2="404" stroke="#A9B4BF" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+<text x="104" y="139.5" text-anchor="end" font-size="11.4" font-weight="700" fill="#5E6B78">时间步 t</text>
+<rect x="129.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="143.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">0</text>
+<rect x="179.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="193.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">1</text>
+<rect x="229.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="243.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">2</text>
+<rect x="279.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="293.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">3</text>
+<rect x="329.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="343.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">4</text>
+<rect x="379.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="393.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">5</text>
+<rect x="429.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="443.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">6</text>
+<rect x="479.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="493.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">7</text>
+<rect x="529.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="543.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">8</text>
+<rect x="579.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="593.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">9</text>
+<rect x="629.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="643.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">10</text>
+<rect x="679.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="693.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">11</text>
+<rect x="729.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="743.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">12</text>
+<rect x="779.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="793.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">13</text>
+<rect x="829.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="843.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">14</text>
+<rect x="879.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="893.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">15</text>
+<rect x="929.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="943.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">16</text>
+<rect x="979.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="993.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">17</text>
+<rect x="1029.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="1043.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">18</text>
+<rect x="1079.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="1093.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">19</text>
+<rect x="1129.5" y="125" width="27" height="20" rx="5" fill="#EDF2F7"/>
+<text x="1143.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">20</text>
+<rect x="1179.5" y="125" width="27" height="20" rx="5" fill="#F7F9FB"/>
+<text x="1193.0" y="139.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3E4E5E">21</text>
+<line x1="118.0" y1="147" x2="118.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="168.0" y1="147" x2="168.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="218.0" y1="147" x2="218.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="268.0" y1="147" x2="268.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="318.0" y1="147" x2="318.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="368.0" y1="147" x2="368.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="418.0" y1="147" x2="418.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="468.0" y1="147" x2="468.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="518.0" y1="147" x2="518.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="568.0" y1="147" x2="568.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="618.0" y1="147" x2="618.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="668.0" y1="147" x2="668.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="718.0" y1="147" x2="718.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="768.0" y1="147" x2="768.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="818.0" y1="147" x2="818.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="868.0" y1="147" x2="868.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="918.0" y1="147" x2="918.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="968.0" y1="147" x2="968.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="1018.0" y1="147" x2="1018.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="1068.0" y1="147" x2="1068.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="1118.0" y1="147" x2="1118.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="1168.0" y1="147" x2="1168.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<line x1="1218.0" y1="147" x2="1218.0" y2="404" stroke="#E8ECF0" stroke-width="1.1"/>
+<rect x="867.4" y="160.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="817.4" y="226.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="767.4" y="292.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="717.4" y="358.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="967.4" y="160.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="917.4" y="226.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="867.4" y="292.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="817.4" y="358.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="1067.4" y="160.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="1017.4" y="226.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="967.4" y="292.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="917.4" y="358.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="1167.4" y="160.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="1117.4" y="226.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="1067.4" y="292.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="1017.4" y="358.4" width="51.2" height="53.2" rx="11" fill="#F6B26B" fill-opacity="0.18" stroke="#E9A04A" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="3 2.2"/>
+<path class="edge F-edge" data-op="F1" data-from="S0,t1" data-to="S1,t2" d="M 207.00 214.00 L 229.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F1" data-from="S1,t2" data-to="S2,t3" d="M 257.00 280.00 L 279.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F1" data-from="S2,t3" data-to="S3,t5" d="M 307.00 346.00 L 379.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F2" data-from="S0,t2" data-to="S1,t3" d="M 257.00 214.00 L 279.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F2" data-from="S1,t3" data-to="S2,t4" d="M 307.00 280.00 L 329.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F2" data-from="S2,t4" data-to="S3,t7" d="M 357.00 346.00 L 479.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F3" data-from="S0,t3" data-to="S1,t4" d="M 307.00 214.00 L 329.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F3" data-from="S1,t4" data-to="S2,t6" d="M 357.00 280.00 L 429.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F3" data-from="S2,t6" data-to="S3,t9" d="M 457.00 346.00 L 579.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F4" data-from="S0,t4" data-to="S1,t5" d="M 357.00 214.00 L 379.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F4" data-from="S1,t5" data-to="S2,t8" d="M 407.00 280.00 L 529.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F4" data-from="S2,t8" data-to="S3,t11" d="M 557.00 346.00 L 679.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F5" data-from="S0,t5" data-to="S1,t7" d="M 407.00 214.00 L 479.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F5" data-from="S1,t7" data-to="S2,t10" d="M 507.00 280.00 L 629.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F5" data-from="S2,t10" data-to="S3,t13" d="M 657.00 346.00 L 779.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F6" data-from="S0,t6" data-to="S1,t9" d="M 457.00 214.00 L 579.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F6" data-from="S1,t9" data-to="S2,t12" d="M 607.00 280.00 L 729.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F6" data-from="S2,t12" data-to="S3,t15" d="M 757.00 346.00 L 879.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F7" data-from="S0,t8" data-to="S1,t11" d="M 557.00 214.00 L 679.00 226.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F7" data-from="S1,t11" data-to="S2,t14" d="M 707.00 280.00 L 829.00 292.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge F-edge" data-op="F7" data-from="S2,t14" data-to="S3,t17" d="M 857.00 346.00 L 979.00 358.00" fill="none" stroke="#3C7CBF" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrF)"/>
+<path class="edge B-edge" data-op="B1" data-from="S3,t6" data-to="S2,t7" d="M 457.00 358.00 L 479.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B1" data-from="S2,t7" data-to="S1,t8" d="M 507.00 292.00 L 529.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B1" data-from="S1,t8" data-to="S0,t9" d="M 557.00 226.00 L 579.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B2" data-from="S3,t8" data-to="S2,t9" d="M 557.00 358.00 L 579.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B2" data-from="S2,t9" data-to="S1,t10" d="M 607.00 292.00 L 629.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B2" data-from="S1,t10" data-to="S0,t11" d="M 657.00 226.00 L 679.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B3" data-from="S3,t10" data-to="S2,t11" d="M 657.00 358.00 L 679.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B3" data-from="S2,t11" data-to="S1,t12" d="M 707.00 292.00 L 729.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B3" data-from="S1,t12" data-to="S0,t13" d="M 757.00 226.00 L 779.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B4" data-from="S3,t12" data-to="S2,t13" d="M 757.00 358.00 L 779.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B4" data-from="S2,t13" data-to="S1,t14" d="M 807.00 292.00 L 829.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B4" data-from="S1,t14" data-to="S0,t15" d="M 857.00 226.00 L 879.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B5" data-from="S3,t14" data-to="S2,t15" d="M 857.00 358.00 L 879.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B5" data-from="S2,t15" data-to="S1,t16" d="M 907.00 292.00 L 929.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B5" data-from="S1,t16" data-to="S0,t17" d="M 957.00 226.00 L 979.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B6" data-from="S3,t16" data-to="S2,t17" d="M 957.00 358.00 L 979.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B6" data-from="S2,t17" data-to="S1,t18" d="M 1007.00 292.00 L 1029.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B6" data-from="S1,t18" data-to="S0,t19" d="M 1057.00 226.00 L 1079.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B7" data-from="S3,t18" data-to="S2,t19" d="M 1057.00 358.00 L 1079.00 346.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B7" data-from="S2,t19" data-to="S1,t20" d="M 1107.00 292.00 L 1129.00 280.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge B-edge" data-op="B7" data-from="S1,t20" data-to="S0,t21" d="M 1157.00 226.00 L 1179.00 214.00" fill="none" stroke="#C97A22" stroke-width="1.5" stroke-linecap="round" opacity="0.58" marker-end="url(#arrB)"/>
+<path class="edge F-edge strong" data-op="F0" data-from="S0,t0" data-to="S1,t1" d="M 157.00 214.00 L 179.00 226.00" fill="none" stroke="#1F5C99" stroke-width="2.35" stroke-linecap="round" opacity="1.0" marker-end="url(#arrFStrong)"/>
+<path class="edge F-edge strong" data-op="F0" data-from="S1,t1" data-to="S2,t2" d="M 207.00 280.00 L 229.00 292.00" fill="none" stroke="#1F5C99" stroke-width="2.35" stroke-linecap="round" opacity="1.0" marker-end="url(#arrFStrong)"/>
+<path class="edge F-edge strong" data-op="F0" data-from="S2,t2" data-to="S3,t3" d="M 257.00 346.00 L 279.00 358.00" fill="none" stroke="#1F5C99" stroke-width="2.35" stroke-linecap="round" opacity="1.0" marker-end="url(#arrFStrong)"/>
+<path class="edge B-edge strong" data-op="B0" data-from="S3,t4" data-to="S2,t5" d="M 357.00 358.00 L 379.00 346.00" fill="none" stroke="#B45F06" stroke-width="2.35" stroke-linecap="round" opacity="1.0" marker-end="url(#arrBStrong)"/>
+<path class="edge B-edge strong" data-op="B0" data-from="S2,t5" data-to="S1,t6" d="M 407.00 292.00 L 429.00 280.00" fill="none" stroke="#B45F06" stroke-width="2.35" stroke-linecap="round" opacity="1.0" marker-end="url(#arrBStrong)"/>
+<path class="edge B-edge strong" data-op="B0" data-from="S1,t6" data-to="S0,t7" d="M 457.00 226.00 L 479.00 214.00" fill="none" stroke="#B45F06" stroke-width="2.35" stroke-linecap="round" opacity="1.0" marker-end="url(#arrBStrong)"/>
+<text x="102" y="192.0" text-anchor="end" font-size="14.6" font-weight="700" fill="#1B2A3A">阶段 0</text>
+<text x="102" y="258.0" text-anchor="end" font-size="14.6" font-weight="700" fill="#1B2A3A">阶段 1</text>
+<text x="102" y="324.0" text-anchor="end" font-size="14.6" font-weight="700" fill="#1B2A3A">阶段 2</text>
+<text x="102" y="390.0" text-anchor="end" font-size="14.6" font-weight="700" fill="#1B2A3A">阶段 3</text>
+<g class="cell f" data-stage="0" data-time="0" data-op="F0">
+<rect x="121.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 128.0 166.1 H 158.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="143.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F0</text>
+</g>
+<g class="cell f" data-stage="0" data-time="1" data-op="F1">
+<rect x="171.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 178.0 166.1 H 208.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="193.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F1</text>
+</g>
+<g class="cell f" data-stage="0" data-time="2" data-op="F2">
+<rect x="221.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 228.0 166.1 H 258.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="243.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F2</text>
+</g>
+<g class="cell f" data-stage="0" data-time="3" data-op="F3">
+<rect x="271.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 278.0 166.1 H 308.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="293.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F3</text>
+</g>
+<g class="cell f" data-stage="0" data-time="4" data-op="F4">
+<rect x="321.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 328.0 166.1 H 358.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="343.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F4</text>
+</g>
+<g class="cell f" data-stage="0" data-time="5" data-op="F5">
+<rect x="371.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 378.0 166.1 H 408.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="393.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F5</text>
+</g>
+<g class="cell f" data-stage="0" data-time="6" data-op="F6">
+<rect x="421.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 428.0 166.1 H 458.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="443.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F6</text>
+</g>
+<g class="cell b" data-stage="0" data-time="7" data-op="B0">
+<rect x="471.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 478.0 166.1 H 508.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="493.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B0</text>
+</g>
+<g class="cell f" data-stage="0" data-time="8" data-op="F7">
+<rect x="521.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 528.0 166.1 H 558.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="543.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F7</text>
+</g>
+<g class="cell b" data-stage="0" data-time="9" data-op="B1">
+<rect x="571.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 578.0 166.1 H 608.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="593.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B1</text>
+</g>
+<g class="cell empty" data-stage="0" data-time="10">
+<rect x="621.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="643.0" cy="187.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="0" data-time="11" data-op="B2">
+<rect x="671.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 678.0 166.1 H 708.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="693.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B2</text>
+</g>
+<g class="cell empty" data-stage="0" data-time="12">
+<rect x="721.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="743.0" cy="187.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="0" data-time="13" data-op="B3">
+<rect x="771.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 778.0 166.1 H 808.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="793.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B3</text>
+</g>
+<g class="cell empty" data-stage="0" data-time="14">
+<rect x="821.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="843.0" cy="187.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="0" data-time="15" data-op="B4">
+<rect x="871.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 878.0 166.1 H 908.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="893.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B4</text>
+</g>
+<g class="cell empty" data-stage="0" data-time="16">
+<rect x="921.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="943.0" cy="187.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="0" data-time="17" data-op="B5">
+<rect x="971.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 978.0 166.1 H 1008.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="993.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B5</text>
+</g>
+<g class="cell empty" data-stage="0" data-time="18">
+<rect x="1021.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1043.0" cy="187.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="0" data-time="19" data-op="B6">
+<rect x="1071.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 1078.0 166.1 H 1108.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="1093.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B6</text>
+</g>
+<g class="cell empty" data-stage="0" data-time="20">
+<rect x="1121.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1143.0" cy="187.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="0" data-time="21" data-op="B7">
+<rect x="1171.0" y="164.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 1178.0 166.1 H 1208.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="1193.0" y="192.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B7</text>
+</g>
+<g class="cell empty" data-stage="1" data-time="0">
+<rect x="121.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="143.0" cy="253.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell f" data-stage="1" data-time="1" data-op="F0">
+<rect x="171.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 178.0 232.1 H 208.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="193.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F0</text>
+</g>
+<g class="cell f" data-stage="1" data-time="2" data-op="F1">
+<rect x="221.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 228.0 232.1 H 258.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="243.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F1</text>
+</g>
+<g class="cell f" data-stage="1" data-time="3" data-op="F2">
+<rect x="271.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 278.0 232.1 H 308.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="293.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F2</text>
+</g>
+<g class="cell f" data-stage="1" data-time="4" data-op="F3">
+<rect x="321.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 328.0 232.1 H 358.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="343.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F3</text>
+</g>
+<g class="cell f" data-stage="1" data-time="5" data-op="F4">
+<rect x="371.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 378.0 232.1 H 408.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="393.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F4</text>
+</g>
+<g class="cell b" data-stage="1" data-time="6" data-op="B0">
+<rect x="421.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 428.0 232.1 H 458.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="443.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B0</text>
+</g>
+<g class="cell f" data-stage="1" data-time="7" data-op="F5">
+<rect x="471.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 478.0 232.1 H 508.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="493.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F5</text>
+</g>
+<g class="cell b" data-stage="1" data-time="8" data-op="B1">
+<rect x="521.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 528.0 232.1 H 558.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="543.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B1</text>
+</g>
+<g class="cell f" data-stage="1" data-time="9" data-op="F6">
+<rect x="571.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 578.0 232.1 H 608.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="593.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F6</text>
+</g>
+<g class="cell b" data-stage="1" data-time="10" data-op="B2">
+<rect x="621.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 628.0 232.1 H 658.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="643.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B2</text>
+</g>
+<g class="cell f" data-stage="1" data-time="11" data-op="F7">
+<rect x="671.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 678.0 232.1 H 708.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="693.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F7</text>
+</g>
+<g class="cell b" data-stage="1" data-time="12" data-op="B3">
+<rect x="721.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 728.0 232.1 H 758.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="743.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B3</text>
+</g>
+<g class="cell empty" data-stage="1" data-time="13">
+<rect x="771.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="793.0" cy="253.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="1" data-time="14" data-op="B4">
+<rect x="821.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 828.0 232.1 H 858.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="843.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B4</text>
+</g>
+<g class="cell empty" data-stage="1" data-time="15">
+<rect x="871.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="893.0" cy="253.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="1" data-time="16" data-op="B5">
+<rect x="921.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 928.0 232.1 H 958.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="943.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B5</text>
+</g>
+<g class="cell empty" data-stage="1" data-time="17">
+<rect x="971.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="993.0" cy="253.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="1" data-time="18" data-op="B6">
+<rect x="1021.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 1028.0 232.1 H 1058.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="1043.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B6</text>
+</g>
+<g class="cell empty" data-stage="1" data-time="19">
+<rect x="1071.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1093.0" cy="253.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="1" data-time="20" data-op="B7">
+<rect x="1121.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 1128.0 232.1 H 1158.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="1143.0" y="258.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B7</text>
+</g>
+<g class="cell empty" data-stage="1" data-time="21">
+<rect x="1171.0" y="230.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1193.0" cy="253.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="2" data-time="0">
+<rect x="121.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="143.0" cy="319.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="2" data-time="1">
+<rect x="171.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="193.0" cy="319.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell f" data-stage="2" data-time="2" data-op="F0">
+<rect x="221.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 228.0 298.1 H 258.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="243.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F0</text>
+</g>
+<g class="cell f" data-stage="2" data-time="3" data-op="F1">
+<rect x="271.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 278.0 298.1 H 308.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="293.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F1</text>
+</g>
+<g class="cell f" data-stage="2" data-time="4" data-op="F2">
+<rect x="321.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 328.0 298.1 H 358.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="343.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F2</text>
+</g>
+<g class="cell b" data-stage="2" data-time="5" data-op="B0">
+<rect x="371.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 378.0 298.1 H 408.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="393.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B0</text>
+</g>
+<g class="cell f" data-stage="2" data-time="6" data-op="F3">
+<rect x="421.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 428.0 298.1 H 458.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="443.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F3</text>
+</g>
+<g class="cell b" data-stage="2" data-time="7" data-op="B1">
+<rect x="471.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 478.0 298.1 H 508.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="493.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B1</text>
+</g>
+<g class="cell f" data-stage="2" data-time="8" data-op="F4">
+<rect x="521.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 528.0 298.1 H 558.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="543.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F4</text>
+</g>
+<g class="cell b" data-stage="2" data-time="9" data-op="B2">
+<rect x="571.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 578.0 298.1 H 608.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="593.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B2</text>
+</g>
+<g class="cell f" data-stage="2" data-time="10" data-op="F5">
+<rect x="621.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 628.0 298.1 H 658.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="643.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F5</text>
+</g>
+<g class="cell b" data-stage="2" data-time="11" data-op="B3">
+<rect x="671.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 678.0 298.1 H 708.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="693.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B3</text>
+</g>
+<g class="cell f" data-stage="2" data-time="12" data-op="F6">
+<rect x="721.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 728.0 298.1 H 758.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="743.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F6</text>
+</g>
+<g class="cell b" data-stage="2" data-time="13" data-op="B4">
+<rect x="771.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 778.0 298.1 H 808.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="793.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B4</text>
+</g>
+<g class="cell f" data-stage="2" data-time="14" data-op="F7">
+<rect x="821.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 828.0 298.1 H 858.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="843.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F7</text>
+</g>
+<g class="cell b" data-stage="2" data-time="15" data-op="B5">
+<rect x="871.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 878.0 298.1 H 908.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="893.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B5</text>
+</g>
+<g class="cell empty" data-stage="2" data-time="16">
+<rect x="921.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="943.0" cy="319.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="2" data-time="17" data-op="B6">
+<rect x="971.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 978.0 298.1 H 1008.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="993.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B6</text>
+</g>
+<g class="cell empty" data-stage="2" data-time="18">
+<rect x="1021.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1043.0" cy="319.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell b" data-stage="2" data-time="19" data-op="B7">
+<rect x="1071.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 1078.0 298.1 H 1108.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="1093.0" y="324.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B7</text>
+</g>
+<g class="cell empty" data-stage="2" data-time="20">
+<rect x="1121.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1143.0" cy="319.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="2" data-time="21">
+<rect x="1171.0" y="296.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1193.0" cy="319.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="3" data-time="0">
+<rect x="121.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="143.0" cy="385.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="3" data-time="1">
+<rect x="171.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="193.0" cy="385.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="3" data-time="2">
+<rect x="221.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="243.0" cy="385.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell f" data-stage="3" data-time="3" data-op="F0">
+<rect x="271.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 278.0 364.1 H 308.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="293.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F0</text>
+</g>
+<g class="cell b" data-stage="3" data-time="4" data-op="B0">
+<rect x="321.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 328.0 364.1 H 358.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="343.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B0</text>
+</g>
+<g class="cell f" data-stage="3" data-time="5" data-op="F1">
+<rect x="371.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 378.0 364.1 H 408.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="393.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F1</text>
+</g>
+<g class="cell b" data-stage="3" data-time="6" data-op="B1">
+<rect x="421.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 428.0 364.1 H 458.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="443.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B1</text>
+</g>
+<g class="cell f" data-stage="3" data-time="7" data-op="F2">
+<rect x="471.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 478.0 364.1 H 508.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="493.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F2</text>
+</g>
+<g class="cell b" data-stage="3" data-time="8" data-op="B2">
+<rect x="521.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 528.0 364.1 H 558.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="543.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B2</text>
+</g>
+<g class="cell f" data-stage="3" data-time="9" data-op="F3">
+<rect x="571.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 578.0 364.1 H 608.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="593.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F3</text>
+</g>
+<g class="cell b" data-stage="3" data-time="10" data-op="B3">
+<rect x="621.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 628.0 364.1 H 658.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="643.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B3</text>
+</g>
+<g class="cell f" data-stage="3" data-time="11" data-op="F4">
+<rect x="671.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 678.0 364.1 H 708.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="693.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F4</text>
+</g>
+<g class="cell b" data-stage="3" data-time="12" data-op="B4">
+<rect x="721.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 728.0 364.1 H 758.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="743.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B4</text>
+</g>
+<g class="cell f" data-stage="3" data-time="13" data-op="F5">
+<rect x="771.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 778.0 364.1 H 808.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="793.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F5</text>
+</g>
+<g class="cell b" data-stage="3" data-time="14" data-op="B5">
+<rect x="821.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 828.0 364.1 H 858.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="843.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B5</text>
+</g>
+<g class="cell f" data-stage="3" data-time="15" data-op="F6">
+<rect x="871.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 878.0 364.1 H 908.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="893.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F6</text>
+</g>
+<g class="cell b" data-stage="3" data-time="16" data-op="B6">
+<rect x="921.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 928.0 364.1 H 958.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="943.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B6</text>
+</g>
+<g class="cell f" data-stage="3" data-time="17" data-op="F7">
+<rect x="971.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.6"/>
+<path d="M 978.0 364.1 H 1008.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="993.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#0A2946">F7</text>
+</g>
+<g class="cell b" data-stage="3" data-time="18" data-op="B7">
+<rect x="1021.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F6B26B" stroke="#B45F06" stroke-width="1.6"/>
+<path d="M 1028.0 364.1 H 1058.0" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="1043.0" y="390.2" text-anchor="middle" font-size="14.8" font-weight="700" fill="#3D2300">B7</text>
+</g>
+<g class="cell empty" data-stage="3" data-time="19">
+<rect x="1071.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1093.0" cy="385.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="3" data-time="20">
+<rect x="1121.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1143.0" cy="385.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<g class="cell empty" data-stage="3" data-time="21">
+<rect x="1171.0" y="362.0" width="44.0" height="46.0" rx="7" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1"/>
+<circle cx="1193.0" cy="385.0" r="1.55" fill="#B7C1CC"/>
+</g>
+<text x="1302.0" y="146.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6B7785" letter-spacing="1.0">在途激活峰值</text>
+<g class="panel-box" data-stage="0">
+<rect x="1232.0" y="164.0" width="140.0" height="46.0" rx="8" fill="#F6F8FA" stroke="#E1E6EB" stroke-width="1"/>
+<text x="1256.0" y="193.8" text-anchor="middle" font-size="20.0" font-weight="700" fill="#1F3550">7</text>
+<text x="1276.0" y="191.2" font-size="10.8" fill="#5E6B78">在途激活</text>
+</g>
+<g class="panel-box" data-stage="1">
+<rect x="1232.0" y="230.0" width="140.0" height="46.0" rx="8" fill="#F6F8FA" stroke="#E1E6EB" stroke-width="1"/>
+<text x="1256.0" y="259.8" text-anchor="middle" font-size="20.0" font-weight="700" fill="#1F3550">5</text>
+<text x="1276.0" y="257.2" font-size="10.8" fill="#5E6B78">在途激活</text>
+</g>
+<g class="panel-box" data-stage="2">
+<rect x="1232.0" y="296.0" width="140.0" height="46.0" rx="8" fill="#F6F8FA" stroke="#E1E6EB" stroke-width="1"/>
+<text x="1256.0" y="325.8" text-anchor="middle" font-size="20.0" font-weight="700" fill="#1F3550">3</text>
+<text x="1276.0" y="323.2" font-size="10.8" fill="#5E6B78">在途激活</text>
+</g>
+<g class="panel-box" data-stage="3">
+<rect x="1232.0" y="362.0" width="140.0" height="46.0" rx="8" fill="#F6F8FA" stroke="#E1E6EB" stroke-width="1"/>
+<text x="1256.0" y="391.8" text-anchor="middle" font-size="20.0" font-weight="700" fill="#1F3550">1</text>
+<text x="1276.0" y="389.2" font-size="10.8" fill="#5E6B78">在途激活</text>
+</g>
+<rect x="788.6" y="405.5" width="428.9" height="23" rx="11.5" fill="#FDF3E8" stroke="#EFD2B3" stroke-width="1"/>
+<text x="1003.0" y="421.2" text-anchor="middle" font-size="11.4" font-weight="700" fill="#8A4B12">B4–B7 排空阶梯  ·  阶段 3（t = 12）→ 阶段 0（t = 21）  ·  尾段深度 P−1 = 3</text>
+<line x1="40" y1="438.5" x2="1360" y2="438.5" stroke="#E6EAEE" stroke-width="1.1"/>
+<rect x="220.2" y="442.0" width="22" height="19" rx="4.5" fill="#6FA8DC" stroke="#2E6DA4" stroke-width="1.3"/>
+<text x="231.2" y="455.6" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0A2946">F</text>
+<text x="250.2" y="456.2" font-size="12.0" fill="#33424F">前向计算（蓝色）</text>
+<rect x="370.2" y="442.0" width="22" height="19" rx="4.5" fill="#F6B26B" stroke="#B45F06" stroke-width="1.3"/>
+<text x="381.2" y="455.6" text-anchor="middle" font-size="11.8" font-weight="700" fill="#3D2300">B</text>
+<text x="400.2" y="456.2" font-size="12.0" fill="#33424F">反向计算（橙色）</text>
+<rect x="520.2" y="442.0" width="22" height="19" rx="4.5" fill="#F4F6F9" stroke="#DFE5EB" stroke-width="1.2"/>
+<circle cx="531.2" cy="451.5" r="1.7" fill="#B7C1CC"/>
+<text x="550.2" y="456.2" font-size="12.0" fill="#33424F">空白 = 流水线气泡 / 空闲槽位</text>
+<rect x="726.3" y="440.5" width="26" height="22" rx="7" fill="#F6B26B" fill-opacity="0.20" stroke="#E9A04A" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.2"/>
+<rect x="729.3" y="444.0" width="20" height="15" rx="4.5" fill="#F6B26B" stroke="#B45F06" stroke-width="1.2"/>
+<text x="758.3" y="456.2" font-size="12.0" fill="#33424F">琥珀色光晕 = B4–B7 排空拖尾</text>
+<line x1="940.5" y1="452.0" x2="961.5" y2="452.0" stroke="#526476" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrGray)"/>
+<text x="974.5" y="456.2" font-size="12.0" fill="#33424F">箭头 = 生产者 → 消费者（蓝 F，橙 B）</text>
+<text x="46" y="489.0" font-size="10.7" font-weight="700" fill="#6B7785" letter-spacing="1.6">读图说明</text>
+<line x1="112" y1="485.2" x2="1360" y2="485.2" stroke="#E6EAEE" stroke-width="1"/>
+<circle cx="52.0" cy="508.3" r="3.2" fill="#1F4E79"/>
+<text x="65.0" y="513.0" font-size="12.9" fill="#334155"><tspan font-weight="700" fill="#1F4E79">预热（t = 0–3）— 填满流水线。</tspan><tspan>这个窗口内的 10 个操作全部是前向：F0–F3 从阶段 0 进入，沿右下方向每个时间步前进 1 个阶段，直到 F0 在 t = 3 到达阶段 3。此时还没有任何反向开始。</tspan></text>
+<circle cx="52.0" cy="535.1" r="3.2" fill="#155C3D"/>
+<text x="65.0" y="539.8" font-size="12.9" fill="#334155"><tspan font-weight="700" fill="#155C3D">稳态（t = 4–17）— 1F1B 核心区。</tspan><tspan>各阶段在收到第一个反向操作后（阶段 3 在 t=4，阶段 2 在 t=5，阶段 1 在 t=6，阶段 0 在 t=7），只要还有前向可做，就按 1F / 1B 交替：阶段 3 为 t=4–18，阶段 2 为 t=5–15，阶段 1 为 t=6–12，</tspan></text>
+<text x="65.0" y="561.0" font-size="12.9" fill="#334155">阶段 0 为 t=7–9。因此各阶段的相位是重叠的：阶段 3 已在执行 B0 时，阶段 0 还在预热；阶段 3 最后一个 B7 落在冷却窗口内。每个反向波沿右上方向每个时间步恰好上升 1 个阶段——绝不会 4 个阶段在同一列同时做 B。</text>
+<circle cx="52.0" cy="583.1" r="3.2" fill="#2E6DA4"/>
+<text x="65.0" y="587.8" font-size="12.9" fill="#334155"><tspan font-weight="700" fill="#2E6DA4">箭头怎么读。</tspan><tspan>每条箭头把某个阶段的操作连到相邻阶段的同一个操作上。在这张图里，橙色 B 箭头总是恰好耗时 +1 个时间步；蓝色 F 箭头至少耗时 +1 步。蓝色箭头更长，说明下游阶段当时正忙、操作在排队等待（例如 F6：阶段</tspan></text>
+<text x="65.0" y="609.0" font-size="12.9" fill="#334155">0 的 t=6 → 阶段 1 的 t=9），并不表示数据传输慢。</text>
+<circle cx="52.0" cy="631.1" r="3.2" fill="#9A5410"/>
+<text x="65.0" y="635.8" font-size="12.9" fill="#334155"><tspan font-weight="700" fill="#9A5410">冷却 / 排空。</tspan><tspan>最后一个前向 F7 在阶段 3 的 t=17 完成；从 t=18–21 只剩反向工作。最后四个反向波次 B4–B7（琥珀色光晕）从阶段 3 的 t=12 到阶段 0 的 t=21 呈阶梯状排空；最后一波 B7 从 t=18 到 t=21 走完 P−1 = 3 的尾段。</tspan></text>
+<circle cx="52.0" cy="657.9" r="3.2" fill="#263849"/>
+<text x="65.0" y="662.6" font-size="12.9" fill="#334155"><tspan font-weight="700" fill="#263849">显存。</tspan><tspan>阶段 0–3 已前向但尚未反传的在途激活峰值分别为 7 / 5 / 3 / 1（见右侧面板）。1F1B 把峰值激活显存限制在 O(P)（这里阶段 0 为 2P−1 = 7），而不是 O(M)；它并不意味着同时只有 1 个激活在途。</tspan></text>
+</svg>
