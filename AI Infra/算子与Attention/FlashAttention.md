@@ -240,3 +240,32 @@ flowchart TD
     H --> I
 ```
 核心目的：在尽可能控制精度损失的前提下，提高矩阵乘法吞吐量。
+
+## Flash Decoding
+Decode 阶段的 GPU 并行度不足，单个请求的单个Attention Head的Query长度为1，Query Block 维度基本无法提供足够的并行任务
+即使 KV Cache 非常长，传统实现也可能只有有限数量的 Attention Head 级别任务。
+
+#### 沿着KV Sequence维度并行
+FlashDecoding 不再让一个 CTA 负责一个 Query Head 的全部 KV 序列，而是将 KV 序列切分成多个块。
+```mermaid
+flowchart TD
+    A["<b>输入 Q、K、V</b><br/>单个 Decode Query + 历史 KV Cache"]
+    B["<b>KV Sequence 分块</b><br/>Split KV into multiple chunks"]
+    
+    subgraph Blocks [" "]
+        direction LR
+        C0["<b>KV Block 0</b><br/>局部 QKᵀ<br/>局部 Softmax<br/>局部 PV"]
+        C1["<b>KV Block 1</b><br/>局部 QKᵀ<br/>局部 Softmax<br/>局部 PV"]
+        C2["<b>KV Block 2</b><br/>局部 QKᵀ<br/>局部 Softmax<br/>局部 PV"]
+    end
+    
+    D["<b>Partial Attention Results</b><br/>每个分块输出局部统计量和局部结果"]
+    E["<b>Merge / Reduction</b><br/>归并所有分块结果"]
+    F["<b>最终 Attention Output</b>"]
+
+    A --> B
+    B --> C0 & C1 & C2
+    C0 & C1 & C2 --> D
+    D --> E
+    E --> F
+```

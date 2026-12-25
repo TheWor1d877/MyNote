@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="granTitle granDesc">
+<title id="granTitle">量化粒度的四种共享范围</title>
+<desc id="granDesc">四个 4×4 矩阵面板依次表示 per-tensor、per-channel、per-group、per-block 的 scale 共享方式。颜色相同的格子共用一个 scale，粒度越细颜色块越小，scale 数量越多。</desc>
+<style>text { font-family: 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }</style>
+<rect x="0" y="0" width="1000" height="340" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" font-weight="600" fill="#111827">量化粒度：一个 scale 覆盖多少权重</text>
+<text x="24" y="56" font-size="12.5" fill="#6b7280">颜色相同的格子共用一个 scale；粒度越细，误差越小，元数据越多</text>
+
+<rect x="24" y="78" width="226" height="230" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="40" y="106" font-size="13.5" font-weight="600" fill="#111827">per-tensor</text>
+<rect x="71" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="104" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="137" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="170" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="71" y="153" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="104" y="153" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="137" y="153" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="170" y="153" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="71" y="186" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="104" y="186" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="137" y="186" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="170" y="186" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="71" y="219" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="104" y="219" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="137" y="219" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="170" y="219" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<text x="40" y="274" font-size="11.5" fill="#6b7280">整个张量 1 个 scale</text>
+<text x="40" y="292" font-size="11.5" fill="#6b7280">范围由全局 amax 决定</text>
+
+<rect x="266" y="78" width="226" height="230" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="282" y="106" font-size="13.5" font-weight="600" fill="#111827">per-channel</text>
+<rect x="313" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="346" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="379" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="412" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="313" y="153" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="346" y="153" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="379" y="153" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="412" y="153" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="313" y="186" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="346" y="186" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="379" y="186" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="412" y="186" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="313" y="219" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="346" y="219" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="379" y="219" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="412" y="219" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<text x="282" y="274" font-size="11.5" fill="#6b7280">每行（每个输出通道）1 个</text>
+<text x="282" y="292" font-size="11.5" fill="#6b7280">4096×4096 权重 → 4096 个 scale</text>
+
+<rect x="508" y="78" width="226" height="230" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="524" y="106" font-size="13.5" font-weight="600" fill="#111827">per-group</text>
+<rect x="555" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="588" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="621" y="120" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="654" y="120" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="555" y="153" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="588" y="153" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="621" y="153" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="654" y="153" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="555" y="186" width="30" height="30" fill="#e0e7ff" stroke="#6366f1"/>
+<rect x="588" y="186" width="30" height="30" fill="#e0e7ff" stroke="#6366f1"/>
+<rect x="621" y="186" width="30" height="30" fill="#ccfbf1" stroke="#14b8a6"/>
+<rect x="654" y="186" width="30" height="30" fill="#ccfbf1" stroke="#14b8a6"/>
+<rect x="555" y="219" width="30" height="30" fill="#ffedd5" stroke="#f97316"/>
+<rect x="588" y="219" width="30" height="30" fill="#ffedd5" stroke="#f97316"/>
+<rect x="621" y="219" width="30" height="30" fill="#f3e8ff" stroke="#a855f7"/>
+<rect x="654" y="219" width="30" height="30" fill="#f3e8ff" stroke="#a855f7"/>
+<text x="524" y="274" font-size="11.5" fill="#6b7280">每 group 1 个，GPTQ 默认 128</text>
+<text x="524" y="292" font-size="11.5" fill="#6b7280">同尺寸权重 → 131072 个 scale</text>
+
+<rect x="750" y="78" width="226" height="230" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="766" y="106" font-size="13.5" font-weight="600" fill="#111827">per-block</text>
+<rect x="797" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="830" y="120" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="863" y="120" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="896" y="120" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="797" y="153" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="830" y="153" width="30" height="30" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="863" y="153" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="896" y="153" width="30" height="30" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="797" y="186" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="830" y="186" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="863" y="186" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="896" y="186" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="797" y="219" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="830" y="219" width="30" height="30" fill="#fef3c7" stroke="#f59e0b"/>
+<rect x="863" y="219" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<rect x="896" y="219" width="30" height="30" fill="#fce7f3" stroke="#ec4899"/>
+<text x="766" y="274" font-size="11.5" fill="#6b7280">每块 1 个：FP8 用 128×128</text>
+<text x="766" y="292" font-size="11.5" fill="#6b7280">MX 格式固定 32 个元素一块</text>
+</svg>

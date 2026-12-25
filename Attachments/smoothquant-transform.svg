@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="sqTitle sqDesc">
+<title id="sqTitle">SmoothQuant 平滑前后的激活与权重幅度</title>
+<desc id="sqDesc">左侧平滑前：四个通道的激活幅度分别为 4、6、96、3，权重幅度为 1.0、0.9、0.8、1.1，第 3 通道的激活形成 outlier。右侧平滑后：缩放因子 s 对第 3 通道取 3，激活降为 4、6、32、3，权重升为 1.0、0.9、2.4、1.1，两边都能落在 8 bit 量程内。</desc>
+<style>text { font-family: 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }</style>
+<rect x="0" y="0" width="900" height="420" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" font-weight="600" fill="#111827">SmoothQuant：把激活的 outlier 迁到权重上</text>
+<text x="24" y="56" font-size="12.5" fill="#6b7280">Y = (X · diag(s)⁻¹)(diag(s) · W)，两侧因子互为倒数，输出不变</text>
+
+<rect x="24" y="80" width="412" height="300" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="44" y="110" font-size="14" font-weight="600" fill="#111827">平滑前</text>
+<text x="110" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 1</text>
+<text x="200" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 2</text>
+<text x="290" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 3</text>
+<text x="380" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 4</text>
+<text x="44" y="180" font-size="12.5" fill="#4b5563">激活</text>
+<rect x="70" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="160" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="250" y="152" width="80" height="46" rx="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="340" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<text x="110" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">4</text>
+<text x="200" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">6</text>
+<text x="290" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">96</text>
+<text x="380" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">3</text>
+<text x="44" y="248" font-size="12.5" fill="#4b5563">权重</text>
+<rect x="70" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="160" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="250" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="340" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<text x="110" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">1.0</text>
+<text x="200" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">0.9</text>
+<text x="290" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">0.8</text>
+<text x="380" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">1.1</text>
+<text x="44" y="318" font-size="11.5" fill="#6b7280">激活第 3 通道 96，其余通道不到 10</text>
+<text x="44" y="338" font-size="11.5" fill="#6b7280">共用一个 scale 时，其余通道只剩个位数格点可用</text>
+
+<rect x="464" y="80" width="412" height="300" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="484" y="110" font-size="14" font-weight="600" fill="#111827">平滑后（s₃ = 3，其余通道 s = 1）</text>
+<text x="550" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 1</text>
+<text x="640" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 2</text>
+<text x="730" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 3</text>
+<text x="820" y="142" text-anchor="middle" font-size="11" fill="#6b7280">通道 4</text>
+<text x="484" y="180" font-size="12.5" fill="#4b5563">激活</text>
+<rect x="510" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="600" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="690" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<rect x="780" y="152" width="80" height="46" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+<text x="550" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">4</text>
+<text x="640" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">6</text>
+<text x="730" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">32</text>
+<text x="820" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">3</text>
+<text x="484" y="248" font-size="12.5" fill="#4b5563">权重</text>
+<rect x="510" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="600" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<rect x="690" y="220" width="80" height="46" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<rect x="780" y="220" width="80" height="46" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+<text x="550" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">1.0</text>
+<text x="640" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">0.9</text>
+<text x="730" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">2.4</text>
+<text x="820" y="249" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">1.1</text>
+<text x="484" y="318" font-size="11.5" fill="#6b7280">激活最大 32，权重最大 2.4</text>
+<text x="484" y="338" font-size="11.5" fill="#6b7280">两个张量都能用满 8 bit 的量程</text>
+</svg>
